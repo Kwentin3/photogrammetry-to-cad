@@ -1,4 +1,4 @@
-"""Offline fixed-camera 1M/5M comparison. No reconstruction or normalization.
+"""Offline fixed-camera paired comparison. No reconstruction or normalization.
 Adapted from geometry/inspect_pair.py and views/compare_views.py.
 Default mesh input is an existing, SHA-matched saved raycast. New raycasts
 require explicit --allow-raycast and an executor/resource budget supplied outside.
@@ -12,11 +12,13 @@ from PIL import Image,ImageDraw
 P=argparse.ArgumentParser()
 P.add_argument('--baseline',default='D:/Share/Room-native-improvement-20261128/fusion/results/1M')
 P.add_argument('--candidate',default='D:/Share/Room-native-improvement-20261128/fusion/results/5M')
+P.add_argument('--baseline-label',default='1M');P.add_argument('--candidate-label',default='5M')
 P.add_argument('--views-source',default='D:/Share/Room-meshing-50M/views')
 P.add_argument('--baseline-mesh-cache');P.add_argument('--candidate-mesh-cache')
 P.add_argument('--out',required=True);P.add_argument('--camera',action='append')
 P.add_argument('--null-rehearsal',action='store_true');P.add_argument('--allow-raycast',action='store_true')
 A=P.parse_args();V=Path(A.views_source);O=Path(A.out)
+labels={'1M':A.baseline_label,'5M':A.candidate_label}
 assert not O.exists(),'Refusing overwrite of previous/partial result'
 def sha(p):
  h=hashlib.sha256()
@@ -109,13 +111,13 @@ def raw_views(tag,root):
     x0,y0,x1,y1=rect;occ=valid[y0:y1,x0:x1];stats.append(dict(region=name,camera=code,rect=rect,raw_all_projecting_points=allcounts[name],occupied_pixels=int(occ.sum()),pixels=int(occ.size),point_pixel_occupancy=float(occ.mean())))
   print(tag,code,'raw points',len(points),'occupied',int(valid.sum()),flush=True)
  del points;gc.collect();return stats
-report=dict(status='ACTUAL_COMPARISON' if not A.null_rehearsal else 'SAME_INPUT_REHEARSAL',identities=identities,camera_manifest_sha256=camera_sha,cameras=[c['camera'] for c in cams],regions={},mesh_sources={},paired=[],sections=[],method='Same fixed radialk3 source cameras and 1040x780 rays; raw SfM axes identity; native OBJ diag(1,-1,-1). Fixed grayscale, no alignment, normalization, interpolation, splat, smoothing, mesh-occlusion filtering of raw, or mesh-based raw clipping.')
+report=dict(status='ACTUAL_COMPARISON' if not A.null_rehearsal else 'SAME_INPUT_REHEARSAL',labels=labels,identities=identities,camera_manifest_sha256=camera_sha,cameras=[c['camera'] for c in cams],regions={},mesh_sources={},paired=[],sections=[],method='Same fixed radialk3 source cameras and 1040x780 rays; raw SfM axes identity; native OBJ diag(1,-1,-1). Fixed grayscale, no alignment, normalization, interpolation, splat, smoothing, mesh-occlusion filtering of raw, or mesh-based raw clipping.')
 for tag,root,cache in [('1M',A.baseline,A.baseline_mesh_cache),('5M',A.candidate,A.candidate_mesh_cache)]:
  report['mesh_sources'][tag]=mesh_views(tag,root,cache);report['regions'][tag]=raw_views(tag,root)
 for c in cams:
  code=Path(c['camera']).stem[-6:];sheet=Image.new('RGB',(W*5,H+36),'white');d=ImageDraw.Draw(sheet)
  panels=[('Source '+code,Image.open(V/'photos'/(code+'.png')))]
- panels += [(tag+' '+kind,Image.open(O/tag/(code+'-'+kind+'.png'))) for kind in ('raw','mesh') for tag in ('1M','5M')]
+ panels += [(labels[tag]+' '+kind,Image.open(O/tag/(code+'-'+kind+'.png'))) for kind in ('raw','mesh') for tag in ('1M','5M')]
  for col,(label,im) in enumerate(panels):d.text((col*W+8,10),label,fill='black');sheet.paste(im,(col*W,36))
  sheet.save(O/(code+'-photo-raw1M-raw5M-mesh1M-mesh5M.png'))
  for kind in ('raw','mesh'):
@@ -139,7 +141,7 @@ for c in cams:
   # Full joint bounds: no point or changed layer is hidden by percentile clipping.
   panel=Image.new('RGB',(2600,860),'white');d=ImageDraw.Draw(panel)
   for col,kind in enumerate(('raw','mesh')):
-   d.text((col*1300+8,8),name+' '+kind+' | blue1M red5M | camera '+axis+'/Z; FULL shared bounds',fill='black')
+   d.text((col*1300+8,8),name+' '+kind+' | blue '+labels['1M']+' red '+labels['5M']+' | camera '+axis+'/Z; FULL shared bounds',fill='black')
    for tag,color in [('1M',(20,70,210)),('5M',(220,80,60))]:
     v=vals[tag+' '+kind];xy=(v[:,[ai,2]]-lo)/span*[1180,680]+[col*1300+60,80]
     # Coincident samples get purple; use occupancy layers so second draw cannot hide first.

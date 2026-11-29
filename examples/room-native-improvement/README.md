@@ -72,6 +72,13 @@ python3 render_mesh.py --mesh "$ARM/mesh.obj" --expected-sha256 "$MESH_SHA" \
   --views-source "$VIEWS" --out "$CACHE" --memory-gib 12
 ```
 
+Для native OpenMVS PLY/OBJ, уже записанного в общем SfM frame, этот же
+renderer вызывается с `--mesh-frame sfm`: дополнительное отражение осей не
+применяется. По умолчанию сохранён `av-obj` и прежнее `diag(1,-1,-1)`.
+Формат файла сам по себе не определяет систему координат. Конкретный frame,
+SHA mesh и source rays записываются в `run.json`. Контроль этой возможности —
+в [следующем GOAL](../../docs/reports/2026-11-29/room-quality-program.md).
+
 В опыте оба вызова шли последовательно после Meshing, в общем пределе
 600 секунд. Кэш сохраняет собственные SHA, SHA сетки и лучей, версии и ресурсы.
 После его сохранения сравнение выполняется локально без Open3D и нового raycast:
@@ -83,6 +90,10 @@ python compare_fusion.py --baseline "$ARM_1M" --candidate "$ARM_5M" \
 ```
 
 Получаются шесть панелей фото/cloud/mesh, четыре сечения и `comparison.json`.
+Для другой пары того же native формата задаются `--baseline-label "control 3/4"`
+и `--candidate-label "candidate 2/3"`: подписи и поле `labels` отражают опыт.
+Внутренние ключи и имена файлов `1M`/`5M` сохранены для прежних потребителей;
+их соответствие явно записано в `comparison.json`.
 Raw PLY остаётся в SfM axes; только native OBJ отображается через
 `diag(1,-1,-1)`. Точки не обрезаются по сетке, не сглаживаются и не подгоняются.
 Занятость пикселей и mesh hits не являются площадью правильной поверхности.
