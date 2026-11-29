@@ -1,7 +1,8 @@
 # Цель и решения
 
 29 ноября 2026. [Системная проверка качества комнаты](reports/2026-11-29/room-quality-program.md)
-выполнила actual RefineMesh, парные DepthMapFilter/fusion, обратимый SOR,
+завершена; [поставка PR #49](https://github.com/Kwentin3/photogrammetry-to-cad/pull/49).
+Выполнены actual RefineMesh, парные DepthMapFilter/fusion, обратимый SOR,
 независимый COLMAP SfM и DA3-BASE на восьми видах с отдельным holdout.
 Обнаружен пропущенный штатный этап AV5M: прежнее сглаживание/цветовой опыт
 относились к другой сетке. Проверен минимальный native путь AV5M →
