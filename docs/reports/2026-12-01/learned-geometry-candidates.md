@@ -1,5 +1,27 @@
 # Learned geometry: отбор и проверяемый маршрут Goal #52
 
+## Продолжение в Goal #54
+
+Карта ниже сохраняет решения **на момент #52**. Новые фактические статусы
+не означают повторной проверки остальных 27 систем. Общий результат новой
+работы — [пространственная реконструкция](spatial-reconstruction.md).
+
+| Кандидат | Новый фактический статус #54 |
+|---|---|
+| NerVE | Native CUDA и четыре авторских примера + реальные Dice/room выполнены. Raw 3D-графы получены, сильно фрагментированы; postprocess реальных наборов не завершён. Цельный каркас не принят. [Evidence и конкретные ограничения](cloud-wireframe.md). |
+| PC2WF | Проверены official weights и actual test path без обязательного GT. Legacy CUDA10/Torch1.2/MinkowskiEngine0.2.9 не установлен, реальное качество неизвестно. Альтернатива для каркаса остаётся резервом. |
+| Point-SAM | Реальный native inference → finite surfaces → STEP на двух frozen clouds. На Dice шесть масок дали одну группу почти совпадающих плоскостей, reserved support 18.13%; на комнате две поверхности, 5.86%, проёма/конечного стыка нет. [Surface/CAD notes](cloud-surfaces-cad.md). |
+| Point2CAD | Уточнён официальный Docker/source путь: segmented XYZ → clipped meshes и topology JSON, не готовый STEP. Image около12.9GB compressed; не установлен в ограниченный CPU-cache и не запускался. Это граница текущего эксперимента, а не доказательство непригодности метода. |
+| CAD-Recode v1.5 | Actual A/B decode/native context/FPS и exact-author CQ execution выполнены. Выбран Aseed2: valid44Face/1Solid/STEP, coverage38.36% при обратной опоре30.97%, качествоPARTIAL. B все3invalid. Никакого ремонта source/подгонки к holdout. |
+| PlanarSplatting | Fixed COLMAP/Metric3D → actual5000-step optimization/merge на A/B. A53/B99 native planar instances, dense final mesh и raw rectangles сохранены отдельно. B16.14% поддержки в общей ROI, открытый CAD29Face; A transfer слабый(.56%), CAD selection0. GeometryPARTIAL. [Structural notes](structural-room.md). |
+| Open3D planar patches | Native контроль на тех же30k train points, без prompts/GT/90°/перебора, доведён до открытых STEP: A9patches, reserved support38.12%; B12patches,6.22%. Partial поверхности и пропуски, не замкнутые детали. |
+
+AdaptivePS, BrepGaussian, TopoGS, Cloud2BIM и другие резервы не становятся
+проверенными от того, что выполнен родственный метод. Окончательный стек
+по #54 заранее не закрепляется.
+
+## Исторический результат #52
+
 Подготовлен отдельный опыт **learned plane membership → неизменённые AV5M →
 плоскости в исходной сцене**. Оба узла реально прошли native inference,
 AV mapping, spatial fit и контрольные фото. На первом стык стал ближе к

@@ -1,5 +1,14 @@
 # Из съёмки в CAD
 
+В [Goal #54](docs/goal-54.md) реально проверены четыре пути от облака/фото
+к пространственной геометрии на Dice и сохранённой комнате: NerVE,
+Point-SAM → analytic surfaces, CAD-Recode → исполняемый CadQuery/STEP,
+PlanarSplatting с оптимизацией сцены. [Общий результат](docs/reports/2026-12-01/spatial-reconstruction.md),
+[повторение](examples/spatial-reconstruction/README.md). Есть редактируемый CAD
+и открытые поверхности, но полная достоверная инженерная модель не получена.
+Геометрия PARTIAL, масштаб unknown. Бюджет владельца — до$2; статус сохранения,
+освобождения аренды и поставки ведётся в единственной записи Goal.
+
 В [Goal #52](docs/goal-52.md) фактически проверены DeepLSD/GlueStick и
 PxwPlanar/MoGe2 на двух узлах. Выданы открытые редактируемые CAD/STEP;
 [общий результат](docs/reports/2026-12-01/learned-room.md),
@@ -52,8 +61,8 @@ CAD — следующий самостоятельный этап. Выбор V
 
 ## Где мы находимся
 
-Текущий [Goal #37](https://github.com/Kwentin3/photogrammetry-to-cad/issues/37) —
-собрать принятую работу и версионный комплект. Поставка
+Выпуск по [Goal #37](https://github.com/Kwentin3/photogrammetry-to-cad/issues/37)
+собрал принятую работу и версионный комплект. Поставка
 [Goal #35](https://github.com/Kwentin3/photogrammetry-to-cad/issues/35) проверила
 передачу настроек камеры/SfM реальному native-потребителю. Brown/locked с нуля
 не квалифицирован: успешный resection fixture не заменяет новую реконструкцию.

@@ -98,7 +98,15 @@ def make_shape(parameters):
     parts = []
     if faces:
         # Native Shell sewing joins coincident supplied edges. It adds no faces.
-        parts.append(Shell(faces))
+        try:
+            parts.append(Shell(faces))
+        except TypeError:
+            # Disconnected valid faces sew to a Compound, which cannot be cast
+            # to Shell. Keep native connected groups via build123d's public API.
+            groups = Face.sew_faces(faces)
+            if len(groups) < 2:
+                raise
+            parts.extend(Shell(group) for group in groups)
     for spec in curves:
         points = [tuple(vertices[name]) for name in spec["vertices"]]
         parts.append(Edge.make_line(*points) if len(points) == 2

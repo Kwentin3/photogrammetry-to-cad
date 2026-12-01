@@ -1,0 +1,48 @@
+{
+  "goal": 54,
+  "base_commit": "bf803bfd627a38a7aa8be4329c1b33756e0e8b91",
+  "freeze": "Before Goal54 model predictions; raw data/crop, point split and image controls fixed by root",
+  "physical_scale": "unknown for A and B; no unit-cube or right-angle truth",
+  "A": {
+    "name": "Real Dice20, rounded/deformed geometric object",
+    "source": "https://gitlab.com/photogrammetry-test-sets/dice-turntable-strong-lights-heavily-textured-w-watercolors",
+    "revision": "78e0a887ba5263da66910fb4f4da0d9763e9177a",
+    "creator": "alansartlog",
+    "license_photographs": "CC BY 4.0",
+    "original_manifest_sha256": "1ec7c3f2467b2d8daae38c2553e85fc82a12b69857b0daf00099abc2e986f06b",
+    "cloud_sha256": "7ee3128c7c9bd943c4b412b092c6a11950f53d31593d5d1fa1784c487bab0139",
+    "scene_sha256": "3937ea2de5a7ad337565d53ac38d0ef09d710d33b7b32756940aa916df0f3fc8",
+    "source_points": 47037,
+    "raw_crop_views": [],
+    "photographs": "01.JPG through20.JPG; all checked by manifest; coherent20AVcameras",
+    "photo_controls": ["04.JPG", "09.JPG", "14.JPG", "19.JPG"],
+    "photo_training": ["01.JPG", "02.JPG", "03.JPG", "05.JPG", "06.JPG", "07.JPG", "08.JPG", "10.JPG", "11.JPG", "12.JPG", "13.JPG", "15.JPG", "16.JPG", "17.JPG", "18.JPG", "20.JPG"],
+    "independent_reference": null,
+    "targets": "Observed broad surface patches, their rounded finite transitions and outer shape; no assumed ideal cube,6planes,12sharpedges or90degrees",
+    "training_overlap": "Real GitLab capture differs from documented ABC CAD training corpus; absolute pretrained overlap unknown. Not a blind benchmark."
+  },
+  "B": {
+    "name": "Owner room, raw AV5M window and adjacent wall corner crop",
+    "license_photographs": "Private owner material, no redistribution",
+    "cloud_sha256": "031b5ad476468b8dbc3fa48d2ff369eff178556f9b0fa803b9db14322c896902",
+    "scene_sha256": "9c3d3d671c8effa277d04ec94e7c3bf7b69c6bf04765bda463ea2f82516debaa",
+    "source_points": 2115097,
+    "raw_crop_views": [
+      {"image": "IMG_20261126_093748.jpg", "polygon": [[55,120],[675,120],[675,450],[55,450]]},
+      {"image": "IMG_20261126_093750.jpg", "polygon": [[35,65],[720,65],[720,430],[35,430]]}
+    ],
+    "crop_meaning": "Broad manual rectangles enclosing window and corner, existing two-view visible ROI intersection. Includes raw frame/interior observations, not plane-inlier/semantic/GT segmentation.",
+    "photo_training": ["IMG_20261126_093741.jpg", "IMG_20261126_093743.jpg", "IMG_20261126_093745.jpg", "IMG_20261126_093748.jpg", "IMG_20261126_093750.jpg", "IMG_20261126_093752.jpg", "IMG_20261126_093754.jpg", "IMG_20261126_093802.jpg"],
+    "photo_controls": ["IMG_20261126_093759.jpg", "IMG_20261126_093803.jpg", "IMG_20261126_093805.jpg"],
+    "targets": ["window_top", "window_right", "window_bottom", "window_left", "wall_corner"],
+    "regression_selection": "../analytic-room/selection.json",
+    "regression_assessment": "../analytic-room/holdout.json"
+  },
+  "common_rules": [
+    "All original photographs contributed upstream to source SfM/dense; new photo controls are excluded from new photo optimization/priors/tuning.",
+    "Cloud inputs train-only after deterministic10x10x10 occupied-voxel20%holdout(seed54); source indices and exact native export hashes retained.",
+    "Model normalization must record exact inverse; no hidden rigid/local/symmetry/shape alignment to reference.",
+    "Frozen50/52 baselines are comparison artifacts only, not model geometry/segmentation inputs.",
+    "Measure spatial observations, finite extent, missing/false structure and manual work; no single STEP/render/count means accepted geometry."
+  ]
+}
