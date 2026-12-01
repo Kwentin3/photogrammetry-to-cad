@@ -1,0 +1,74 @@
+{
+  "purpose": "manual-oracle-control-only",
+  "observations_sha256": "6d8376fbbacaabac9ad468600d510bcd3cab72f192c886917463371df14cec30",
+  "projection_sha256": "0d8e88c5c86cc3dbd543574317692f8478d85baa73949b6ff8dd33e722a65007",
+  "pixels_key": "pixels25",
+  "depths_key": "depths25",
+  "source_image": "rect_025_3_r5000.png",
+  "manual_agent_work": "Three inset quadrilaterals selected on source photo25 before model outputs; no reference labels/GT/fitting",
+  "surfaces": [
+    {
+      "id": "top",
+      "polygon_xy": [
+        [
+          500,
+          205
+        ],
+        [
+          617,
+          128
+        ],
+        [
+          719,
+          144
+        ],
+        [
+          586,
+          224
+        ]
+      ]
+    },
+    {
+      "id": "front",
+      "polygon_xy": [
+        [
+          483,
+          234
+        ],
+        [
+          585,
+          250
+        ],
+        [
+          612,
+          371
+        ],
+        [
+          502,
+          353
+        ]
+      ]
+    },
+    {
+      "id": "right",
+      "polygon_xy": [
+        [
+          606,
+          247
+        ],
+        [
+          729,
+          157
+        ],
+        [
+          754,
+          287
+        ],
+        [
+          633,
+          372
+        ]
+      ]
+    }
+  ]
+}

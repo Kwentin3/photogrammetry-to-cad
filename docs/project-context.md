@@ -1,5 +1,20 @@
 # Цель и решения
 
+1 декабря2026: [Goal #56](goal-56.md) ведётся от точного012ee37 PR55 (ещё открыт).
+Заранее выбран DTU24 silvercap: три наблюдаемые макропанели, без скрытого
+замыкания. Модельный этап принят: [STEP/параметры](../examples/connected-cad/README.md),
+3 faces/3 shared edges, native export/readback/edit, холодная source-разметка
+19 контрольных концов/2 исключения и отдельный STL reference. [Форма и пределы](reports/2026-12-01/connected-dormer-56.md):
+coarse-модель с явными ROI, конечными пикселями и смежностью агента; 95% CAD
+samples каждой грани в пределах.28–.50 native units от STL. Manufacturing
+accuracy/масштаб не аттестованы, строгие8px/1.5 gates не объявлены пройденными.
+Геометрия окна B остаётся PARTIAL: final Planar groups полезны как опоры,
+но5-face/8-edge CAD не прошёл фото/finite проверку. [Point-SAM/Point2CAD](reports/2026-12-01/native-surfaces-56.md)
+проверяются на реальных режимах, версии/inputs/ручной контроль явны.
+Новый допуск56 до$1 использован для7 Point-SAM calls: GPU удалена после
+verified backup; остаток не разрешает следующую аренду. Прежние baselines
+не переписываются. Остатки поставки/CPU/native/публикации — только в Goal56.
+
 1 декабря 2026: в [Goal #54](goal-54.md) реально выполнены четыре направления
 на заранее зафиксированных Dice20 и raw crop прежней комнаты: NerVE,
 Point-SAM → finite surfaces/CAD, CAD-Recode → native CQ execution и

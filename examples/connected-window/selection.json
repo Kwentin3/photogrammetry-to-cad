@@ -1,0 +1,33 @@
+{
+  "format": "connected-window-selection-v1",
+  "source_final_mesh_sha256": "c944cb6ee5241bc186564cb73193b86a00c99fee76dd59614630e3ea31cfafdc",
+  "source_cloud_sha256": "031b5ad476468b8dbc3fa48d2ff369eff178556f9b0fa803b9db14322c896902",
+  "source_scene_sha256": "9c3d3d671c8effa277d04ec94e7c3bf7b69c6bf04765bda463ea2f82516debaa",
+  "native_source": "PlanarSplatting B first8, iteration5000, final optimized render / TSDF0.02 / native coarse+fine merge and projection; original AV scene frame",
+  "native_groups": [
+    {"id": "wall", "sorted_rgb_index": 77, "rgb": [202,123,19], "native_vertices": 59827},
+    {"id": "top", "sorted_rgb_index": 20, "rgb": [45,122,140], "native_vertices": 791},
+    {"id": "left", "sorted_rgb_index": 23, "rgb": [55,79,115], "native_vertices": 600},
+    {"id": "right", "sorted_rgb_index": 32, "rgb": [68,113,181], "native_vertices": 422},
+    {"id": "sill", "sorted_rgb_index": 88, "rgb": [234,68,97], "native_vertices": 390}
+  ],
+  "association": {
+    "meaning": "Nearest native final mesh vertex among all99 RGB groups; group is a model hypothesis, not observation truth",
+    "maximum_distance_scene": 0.06,
+    "plane_fit_threshold_scene": 0.012,
+    "spatial_holdout": "First training view20x20preview cells; (x+2*y)%5==0 reserved before plane fitting"
+  },
+  "training_images": ["IMG_20261126_093748.jpg", "IMG_20261126_093750.jpg", "IMG_20261126_093802.jpg"],
+  "control_images": ["IMG_20261126_093759.jpg", "IMG_20261126_093803.jpg", "IMG_20261126_093805.jpg"],
+  "control_independence": "Known regression photographs and inherited outer-window annotations from50/52/54, not a blind benchmark. New source associations and geometry frozen before their new evaluation. All77 photographs participated in upstream SfM/dense.",
+  "expected_geometry": {
+    "faces": ["window_wall_with_hole", "top", "left", "right", "sill"],
+    "shared_edges": ["wall_top", "wall_right", "wall_sill", "wall_left", "top_left", "top_right", "sill_right", "sill_left"],
+    "free_boundaries": ["front_wall_display_crop", "visible_frame_side_ring"],
+    "outer_ring": "Intersections of fitted front-wall and adjacent narrow-surface planes; no manually drawn hole",
+    "inner_ring": "Finite extent of pairwise narrow-surface intersections; explicit observed boundary support required",
+    "excluded": ["hidden wall thickness", "opposite wall face", "glazing", "PVC subprofiles", "old room corner", "90degree constraints", "physical scale"]
+  },
+  "acceptance": "Each proposed surface needs independently reported AV5M support and original-photo identity, finite support and missing/false links. Native STEP readback, one connected shell and eight shared edges are representation checks, not shape acceptance. Report bidirectional finite deviations and all omissions, with no manufacturing claim.",
+  "manual_actions": "Agent chose5 native RGB groups and their semantic order after final mesh/photo inspection, assigned adjacency and the window-hole interpretation. Existing raw support radius and plane threshold fixed here. Finite inner-boundary interventions must be appended explicitly before assembly. Display crop is unmeasured. No control-photo geometry tuning."
+}

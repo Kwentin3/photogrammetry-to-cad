@@ -45,6 +45,9 @@ def run(args):
     args.out.mkdir(parents=True, exist_ok=False)
     # This is predicted segmentation only; no original/source coordinates rotate.
     np.savetxt(args.out / 'point2cad-input.xyzc', np.column_stack((xyz[assigned], labels[assigned])), fmt='%.9g')
+    np.savez_compressed(args.out / 'point2cad-source-ids.npz',
+                        source_ids=data['scene_indices'][assigned], labels=labels[assigned],
+                        sample_indices=np.flatnonzero(assigned))
     vertices, faces, edge_records, surfaces, fit_data = {}, [], [], [], []
     for i, target in enumerate(inference['records']):
         selected = np.flatnonzero(logits[i] > 0)

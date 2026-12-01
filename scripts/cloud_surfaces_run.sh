@@ -14,5 +14,6 @@ for node in A B; do
     --author "$ROOT/author/Point-SAM" \
     --weights "$ROOT/weights/Point-SAM/model.safetensors" \
     --prompts "$INPUTS/$node-input-v2/prompts.json" \
+    --prompt-mode legacy-multimask --color-mode legacy-unit \
     --out "$ROOT/results/point-sam/$node"
 done

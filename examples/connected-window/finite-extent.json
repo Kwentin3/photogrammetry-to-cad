@@ -1,0 +1,12 @@
+{
+  "image": "IMG_20261126_093748.jpg",
+  "source_image_sha256": "1e7ec301ade0cc82f69953b4323d105a10b9fd2898b0966f07b30e4591261705",
+  "inner_corners_preview": [[206,209],[448,211],[450,389],[215,389]],
+  "coordinate_convention": "1040x780 preview of original4160x3120 photograph; top-left, top-right, bottom-right, bottom-left",
+  "meaning": "Agent's four approximate observed junctions of narrow white surfaces and the visible PVC frame-side field. Not glass corners, hidden rough opening or a measured common back plane.",
+  "estimated_annotation_uncertainty_original_px": 12,
+  "operation": "Each click is ray/plane lifted by existing camera owner onto following narrow surface and projected onto intersection with preceding surface; only finite scalar extent changes. Four inner corners are not forced coplanar or equal-depth.",
+  "display_crop_factor": 1.25,
+  "manual_actions": "Four additional2Dcorner clicks (8scalar image coordinates), one unmeasured display-crop factor, semantic adjacency. Native/source fits do not use control photographs. These choices precede first CAD assembly and control evaluation.",
+  "uncertainties": ["Blur and narrow profiles", "Some white bands may include PVC bevels rather than structural wall reveals", "Finite frame-side endpoints must be checked against raw support and all photographs; an apparently valid shell can still be geometrically wrong"]
+}

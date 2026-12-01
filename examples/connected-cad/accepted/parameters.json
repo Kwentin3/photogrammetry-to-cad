@@ -1,0 +1,111 @@
+{
+  "format": "open-patch-v1",
+  "scale": {
+    "status": "unknown",
+    "nominal_mm_per_scene_unit": 1
+  },
+  "scene_transform": [
+    [
+      1,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      1
+    ]
+  ],
+  "vertices": {
+    "C": [
+      -69.14247264110433,
+      -46.93721298213986,
+      562.7476331046594
+    ],
+    "T0": [
+      -129.53436537482082,
+      -83.41928833963401,
+      572.2007855295875
+    ],
+    "T1": [
+      -99.868916818433,
+      -98.31700660342204,
+      581.5365488079125
+    ],
+    "T2": [
+      -99.69889882637133,
+      -32.32761618843613,
+      553.4447984012779
+    ],
+    "BL": [
+      -73.93359201509111,
+      -14.26039159831602,
+      577.9355247642953
+    ],
+    "BC": [
+      -44.550009900464886,
+      -28.93098533398296,
+      586.5406709288229
+    ],
+    "BR": [
+      -74.10739639502367,
+      -78.988922706774,
+      605.6780406431617
+    ]
+  },
+  "faces": [
+    {
+      "id": "top",
+      "outer": [
+        "T0",
+        "T1",
+        "C",
+        "T2"
+      ]
+    },
+    {
+      "id": "front",
+      "outer": [
+        "T2",
+        "C",
+        "BC",
+        "BL"
+      ]
+    },
+    {
+      "id": "right",
+      "outer": [
+        "C",
+        "T1",
+        "BR",
+        "BC"
+      ]
+    }
+  ],
+  "edges": [],
+  "provenance": {
+    "source_cloud_sha256": "8f06a1add245c140facfa162afeee5f01274a29ba70e910a077c3134c4b4a8a0",
+    "selection_sha256": "4506962107d21ba9fb3b42eca647fb2457186a99bc720f0829c627eb5d0ff702",
+    "manual_preparation_sha256": "8c6233528322c2b606301e4e73ff9040bba4212711029b4a4d960965c5a50e15",
+    "planes_sha256": "dfdf5bccf8dc4e690414faf0c2547952c0e6e0e6dd01375607f337974789e627",
+    "projection_sha256": "a6773cd522ad09d663bb9612477342cda3a930c223ec10493935ef4cf00f549a",
+    "source_image_sha256": "24843ac2015fda7da68279a9caa0549ae72612ca900d25e38be02be3a8b6bc0c",
+    "plane_source": "Manual inset regions on observed MVS, existing RANSAC/SVD; not automated segmentation",
+    "boundaries": "Three inset surface polygons were selected by an agent before model outputs; six original-photo25 finite endpoints and adjacency chosen by root before CAD. Boundary denotes silver macro surface at gutter junction, not outer gutter rim. Seven control vertices/view selected from source photographs before CAD; uncertain nearly edge-on top in46 remains explicit. No GT, ICP, hidden closure, orthogonalization or equal lengths.",
+    "scale": "Unknown; no GT fit or physical measurements"
+  }
+}

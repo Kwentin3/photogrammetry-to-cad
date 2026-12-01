@@ -1,0 +1,34 @@
+{
+  "annotation_units": "pixels at1040x780; multiply by4 for originals",
+  "annotation_estimated_uncertainty_original_px": 12,
+  "independence": "Inherited known regression observations from examples/analytic-room/holdout.json, not blind control. Originally annotated after A/B freeze without prediction overlays; all photographs participated upstream SfM/dense. Manual visual proxy, not physical ground truth. Old wall_corner is outside current five-surface product and deliberately omitted from this control contract.",
+  "views": [
+    {
+      "image": "IMG_20261126_093759.jpg",
+      "target_segments": {
+        "window_top": [[145,193],[463,171]],
+        "window_right": [[463,171],[462,459]],
+        "window_bottom": [[462,459],[160,436]],
+        "window_left": [[160,436],[145,193]]
+      }
+    },
+    {
+      "image": "IMG_20261126_093803.jpg",
+      "target_segments": {
+        "window_top": [[350,273],[621,225]],
+        "window_right": [[621,225],[620,516]],
+        "window_bottom": [[620,516],[350,474]],
+        "window_left": [[350,474],[350,273]]
+      }
+    },
+    {
+      "image": "IMG_20261126_093805.jpg",
+      "target_segments": {
+        "window_top": [[489,223],[782,139]],
+        "window_right": [[782,139],[763,466]],
+        "window_bottom": [[763,466],[488,411]],
+        "window_left": [[488,411],[489,223]]
+      }
+    }
+  ]
+}
