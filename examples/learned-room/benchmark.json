@@ -1,0 +1,35 @@
+{
+  "base_commit": "616136c4ae24eb42396da67214e81c61574a5bb4",
+  "freeze_stage": "Before any Goal52 learned outputs or substantial neural parameter tuning",
+  "units": "Original AV/PLY world scene units, physical scale unknown; image annotation1040x780 preview x4 to originals",
+  "first": {
+    "id": "small-window-regression",
+    "selection": "../analytic-room/selection.json",
+    "assessment": "../analytic-room/holdout.json",
+    "detector_control_training": ["093748", "093750", "093802"],
+    "automatic_mapping_training": ["093741", "093743", "093745", "093748", "093750", "093752", "093754", "093802"],
+    "control_views": ["093759", "093803", "093805"],
+    "independence": "Known Goal50 regression, controls participated upstream SfM/dense; excluded from Goal52 detector/matching/fit/tuning"
+  },
+  "second": {
+    "id": "brown-door-wall-ceiling-transfer",
+    "target": "Outer framing of brown door on opposite dark wall and visible wall/ceiling seam; hidden structural aperture unknown",
+    "targets": ["door_top", "door_right", "door_bottom", "door_left", "wall_ceiling"],
+    "detector_control_training": ["093901", "093904", "093909"],
+    "automatic_mapping_training": ["093727", "093730", "093901", "093902", "093904", "093909", "093913"],
+    "control_views": ["093906", "093907", "093911"],
+    "training_annotations_used_for_automatic_inference": false,
+    "visibility": "Some lower/left frame portions are occluded by stand/toolbox. Assess only observed support and report hidden endpoints, never create implied corner ground truth.",
+    "prior_inspection": "The same room photographs were viewed in earlier mesh/texture quality checks; #42 fitted a different wood panel, not this door. No compared learned method used this node for parameter selection. This is within-scene transfer with frozen rules, not an unseen-room external dataset or physical ground truth.",
+    "transfer_rule": "Weights, detector/matcher thresholds, preprocessing, view selection rule and geometry/postprocess settings frozen on first node before second inference. Target annotations are assessment/post-selection only for automatic runs; count any manual selection. No tuning after second control outputs."
+  },
+  "evaluation": {
+    "all_targets": true,
+    "finite_bidirectional_distance": true,
+    "pixels": "original4160x3120 with matched distortion/K",
+    "annotation_uncertainty_original_px": 12,
+    "coverage_and_misses": "Report finite support, gaps, false/duplicate tracks and unobserved elements. No implicit infinite-line completion.",
+    "metric_scale": "unknown, no manufacturing tolerance or forced90degrees",
+    "manual_work": "Count frame/ROI choices, annotation, semantic correspondences, post-inference track/plane selection and topology separately"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "annotation_units": "pixels at1040x780, x4 originals",
+  "annotation_estimated_uncertainty_original_px": 12,
+  "independence": "Annotated before Goal52 learned outputs without prediction overlays; same-scene transfer, prior room pictures and upstream SfM/dense already known. Partial visibility must not become invented full door width.",
+  "views": [
+    {"image":"IMG_20261126_093906.jpg", "target_segments":{"door_top":[[486,256],[543,279]],"door_right":[[543,279],[543,524]],"door_bottom":[[516,542],[543,524]],"door_left":[[486,256],[487,499]],"wall_ceiling":[[430,107],[520,183]]}, "nonphysical_endpoints":["door_bottom","door_left","wall_ceiling"], "visibility":"Lower-left frame occluded by furniture/toolbox; only right bottom portion observed."},
+    {"image":"IMG_20261126_093907.jpg", "target_segments":{"door_top":[[445,253],[518,281]],"door_right":[[518,281],[518,547]],"door_bottom":[[488,574],[518,547]],"door_left":[[445,253],[447,537]],"wall_ceiling":[[380,58],[500,161]]}, "nonphysical_endpoints":["door_bottom","door_left","wall_ceiling"], "visibility":"Lower-left frame occluded; bottom reference is partial visible support."},
+    {"image":"IMG_20261126_093911.jpg", "target_segments":{"door_top":[[257,158],[460,229]],"door_right":[[460,229],[463,639]],"door_bottom":[[329,755],[463,639]],"door_left":[[257,158],[284,750]],"wall_ceiling":[[400,8],[490,95]]}, "nonphysical_endpoints":["door_bottom","door_left","wall_ceiling"], "visibility":"Lower-left frame extends outside photo; only visible segment reference, no hidden corner GT."}
+  ]
+}
