@@ -1,0 +1,10 @@
+{
+  "annotation_units": "pixels at 1040x780; multiply by 4 for originals",
+  "annotation_estimated_uncertainty_original_px": 12,
+  "independence": "Annotated after frozen A/B candidates, without prediction overlays; photographs participated upstream SfM/dense. Manual visual proxy, not physical ground truth.",
+  "views": [
+    {"image":"IMG_20261126_093759.jpg", "window_corners":[[145,193],[463,171],[462,459],[160,436]], "corner_segment":[[727,62],[701,489]], "corner_visibility":"visible upper section; lower endpoint is sofa occlusion, not vertex"},
+    {"image":"IMG_20261126_093803.jpg", "window_corners":[[350,273],[621,225],[620,516],[350,474]], "corner_segment":[[924,68],[929,580]], "corner_visibility":"visible upper section; lower endpoint is sofa occlusion, not vertex"},
+    {"image":"IMG_20261126_093805.jpg", "window_corners":[[489,223],[782,139],[763,466],[488,411]], "corner_segment":null, "corner_visibility":"outside field of view; record unevaluable for both methods, not a success"}
+  ]
+}

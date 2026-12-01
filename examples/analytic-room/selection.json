@@ -1,0 +1,34 @@
+{
+  "target": "Small window outer frame/wall junction and adjoining green-wall corner above sofa",
+  "annotation_units": "pixels on 1040x780 preview; multiply by 4 for original 4160x3120",
+  "target_edges": ["window_top", "window_right", "window_bottom", "window_left", "wall_corner"],
+  "training": [
+    {
+      "image": "IMG_20261126_093748.jpg",
+      "window_corners": [[181,198],[452,201],[459,400],[205,402]],
+      "corner_segment": [[611,148],[607,412]],
+      "wall_rois": [[[76,182],[155,182],[178,405],[95,420]],[[483,173],[580,165],[580,395],[482,395]]],
+      "side_rois": [[[626,174],[650,155],[639,395],[620,397]]]
+    },
+    {
+      "image": "IMG_20261126_093750.jpg",
+      "window_corners": [[139,148],[456,160],[455,391],[165,382]],
+      "corner_segment": [[637,99],[615,405]],
+      "wall_rois": [[[45,130],[116,139],[143,391],[76,400]],[[480,130],[585,125],[585,377],[482,380]]],
+      "side_rois": [[[651,124],[693,76],[668,384],[638,388]]]
+    },
+    {
+      "image": "IMG_20261126_093802.jpg",
+      "window_corners": [[230,295],[511,275],[503,555],[209,521]],
+      "corner_segment": [[748,179],[762,597]],
+      "wall_rois": [[[150,289],[208,285],[188,518],[139,520]],[[540,255],[700,232],[700,559],[536,541]]],
+      "side_rois": [[[777,212],[833,143],[833,557],[790,574]]]
+    }
+  ],
+  "holdout": ["IMG_20261126_093759.jpg", "IMG_20261126_093803.jpg", "IMG_20261126_093805.jpg"],
+  "plane_fit": {"distance_threshold_scene_units": 0.012, "ransac_n": 3, "iterations": 2000, "seed": 42, "photo_roi_support": "intersection across first two training views; no holdout"},
+  "spatial_holdout": "20x20 image-space cells in first training view; (cell_x+2*cell_y)%5==0 reserved before RANSAC",
+  "assessment": "Per target all views: sampled distorted projections to observed finite segment; median/p95 px, endpoint distance and finite coverage. Window corners compared separately. Occluded endpoints explicitly marked. No universal px pass threshold.",
+  "manual_actions": "Agent selected one region, three training views, three holdout views, five semantic edges; 12 training window corner clicks, 6 junction endpoint clicks, 36 wall ROI vertices; one inherited RANSAC threshold. Holdout annotations entered only after frozen candidates.",
+  "unknowns": ["Physical scale", "Structural opening behind frame", "Wall thickness", "Hidden corner below sofa", "Outer display crops are not measured material boundaries"]
+}
