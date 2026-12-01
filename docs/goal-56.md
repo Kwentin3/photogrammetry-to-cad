@@ -1,6 +1,7 @@
 # Goal #56: связная геометрия реального узла
 
-**Статус: в работе.** Цель — открываемая и редактируемая связная CAD-геометрия
+**Статус: выполнен, поставка [PR57](https://github.com/Kwentin3/photogrammetry-to-cad/pull/57).**
+Цель — открываемая и редактируемая связная CAD-геометрия
 хотя бы одного заранее выбранного реального объекта/локального узла.
 Завершённый опыт и валидный STEP неверной формы цель не закрывают.
 
@@ -96,18 +97,18 @@ Root: выбор продукта/полномочия, текущая запи�
 за цельный результат и исправления, не только обзор или один smoke-test.
 Независимая wholeGoal acceptance подключается к готовой модели/доказательствам.
 
-Обязательные остатки: проверка наблюдаемости выбранных поверхностей; native/API выяснения и
+Обязательный объём (выполнен): проверка наблюдаемости выбранных поверхностей; native/API выяснения и
 обоснованные actual опыты; связная геометрия/CAD с прямой проверкой; рецепт/
 отчёт/ручной вклад; retention/cleanup; независимая продуктовая приёмка;
 verified source push/stacked PR+issue link. При partial результат оставить
 явным и не закрывать продуктовый Goal как достигнутый.
 
 Point-SAM: точный старый core использует single-mask + raw-logit feedback после
-начального prompt. Исправленный адаптер подготовлен, но новый inference ещё
-не выполнен; локальные contract tests не доказывают качество модели. Белый RGB
+начального prompt. Исправленный адаптер прошёл7 actual inference; локальные
+contract tests отдельно не доказывают качество модели. Белый RGB
 в54 одинаков при legacy-unit и native-centered, поэтому расхождение диапазона
-не объясняет старый белый вход. Новый CUDA inference разрешён отдельным бюджетом
-выше; подготовка и исправленный адаптер пока не являются quality verdict.
+не объясняет старый белый вход. CUDA inference выполнен в отдельном бюджете
+выше; фактический quality verdict и неполнота масок приведены ниже.
 
 Для native Point2CAD разрешён ограниченный CPU-опыт на существующем домашнем
 Linux: точный авторский image, первоначально cache до35GiB, свободно минимум30GiB;
@@ -123,9 +124,9 @@ Windows heavy-slot общий: чужие задания не отменять �
 сохранён. Это бесплатный существующий хост; CPU/RAM/runtime и денежный допуск
 не расширялись. До завершения pull не запускать конкурентную загрузку image.
 
-Следующий шаг: завершить native Point2CAD main/manual bounded CPU runs,
-сохранить/закрыть свои процессы; собрать владельцу пакет/рецепт, финальную
-независимую приёмку, обязательные проверки и проверенную публикацию.
+Следующий содержательный шаг находится вне этой поставки: определить нужный
+узел собственной съёмки и требования к размерам/контрольному baseline, если
+нужен измерительный CAD. Общий новый обзор стеков не является условием этого.
 
 Текущее проверенное состояние: GPU63545635 **удалена**, полный native inventory[]
 проверен17:35:19UTC,12.743min отcreate. Backup238files/10464852B, nativeSHA→local
@@ -186,7 +187,26 @@ Owner-local пакет staged в D:/Share/Connected-CAD-20261201:526files/345638
 до source snapshot, finalhandoff/README/manifest/ZIP. Полный Ainput+STL внутри,
 не в Git. Primarymodel/source/controls/history явно различаются.
 
-Незакрытые обязательные пункты: закончить пакет/исходники и его целостность,
-независимая whole-delivery приёмка, required checks и source push/PR.
-5 Point-SAM prompt contract testsPASS; capture-kit CI paths не затронуты.
-Только модельный этап не закрывает всю поставку.
+Весь content package/user outcome получил независимый PASS; read-only
+приёмка — внешний sibling D:/Share/Connected-CAD-20261201.acceptance.md.
+Source5651eaa1764ca111b3b0594d992750d44899fd98 опубликован/readbackremotePASS,
+PR57 открыт к goal/54-spatial-reconstruction поверх открытого55. Это поставка
+для ревью, merge не выполнялся. Финальный metadata head отражается в PR57 и
+owner/source-revision.json; geometry/code bindings принятого результата сохраняются.
+
+Owner пакет D:/Share/Connected-CAD-20261201.zip содержит полный Ainput/STL,
+CAD/source/offline3D/контроли/сравнения/retention. Все854members исходной
+content-версии прочитаны поSHA; final archive identity после publicationmetadata
+хранится во внешней D:/Share/Connected-CAD-20261201.zip.json, без циклического
+включения собственного ZIPhash в Git snapshot. Accepted STEP/parameters/control
+bytes подтверждены в nativeGitarchive с core.autocrlf=false. Source AST16Python,
+13JSON/10Markdown links/privacy PASS;5prompt contract testsPASS, actualGPU/CPU/
+CAD/browser подтверждены отдельно. Whitespace source PASS; неизменённый native
+STEP сохраняет13generated trailing spaces ради actual artifact SHA.
+Capture-kit CI paths не затронуты, запуск unrelatedCI не требуется.
+
+Два собственных временных browser profiles/DOM-копии удалены после terminal
+и проверки границ путей; screenshots/JSON evidence сохранены. Native GPU/CPU
+ресурсы закрыты, valuable caches/parent assets явно retained. Незакрытых
+обязательных содержательных пунктов нет. CoarseA принят; B и автоматические
+finite outputs остаются PARTIAL в явных границах отчётов.
