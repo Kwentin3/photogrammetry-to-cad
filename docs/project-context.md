@@ -1,5 +1,22 @@
 # Цель и решения
 
+1 декабря 2026: в [Goal #54](goal-54.md) реально выполнены четыре направления
+на заранее зафиксированных Dice20 и raw crop прежней комнаты: NerVE,
+Point-SAM → finite surfaces/CAD, CAD-Recode → native CQ execution и
+PlanarSplatting → 5000-step scene optimization/merge. [Общий отчёт](reports/2026-12-01/spatial-reconstruction.md),
+[рецепт](../examples/spatial-reconstruction/README.md). Native Open3D patches
+улучшили поддержку Dice до38.12%; Point-SAM дал почти дубли одной плоскости.
+Для Dice получен реально исполняемый valid44Face/1Solid CQ/STEP, но обратная
+поддержка30.97% и неподтверждённая часть формы оставляют геометрию PARTIAL. На комнате
+CAD-Recode0/3valid; Planar native surface имеет частичную поддержку, 29openCAD
+Faces не восстанавливают проём. Масштаб unknown, скрытые стороны/толщины и
+производственная точность не приняты. Итоговый стек владелец ещё не выбирал.
+Прежние #50/#52 и их входы неизменны; новая оценка их fixed STEP на общей ROI
+не является rerun fits или независимым benchmark. База bf803bfd #53 пока
+открыта; отдельный допуск до$2 на один GPU до4часов включает сохранение/
+удаление. Все actual GPU-прогоны завершены, окончательная сохранность,
+освобождение аренды, приёмка и публикация ведутся только в Goal #54.
+
 1 декабря 2026: в [Goal #52](goal-52.md) фактически проверены классическая
 диагностика, DeepLSD/GlueStick automatic mapping и PxwPlanar/MoGe2
 masks→AV5M planes на двух заранее выбранных узлах. База — точный616136c #51,

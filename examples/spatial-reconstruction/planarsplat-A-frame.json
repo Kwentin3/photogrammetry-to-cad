@@ -1,0 +1,32 @@
+{
+  "goal": 54,
+  "method": "Official PlanarSplatting native COLMAP demo",
+  "decision": "Root froze this replacement representation before any A priors or optimization",
+  "reason": "Native TSDF depth_trunc=5 cannot retain Dice at Z10.5-11.6 under the earlier extent2 representation; no core patch or shape fitting",
+  "source_cloud_sha256": "7ee3128c7c9bd943c4b412b092c6a11950f53d31593d5d1fa1784c487bab0139",
+  "source_scene_sha256": "3937ea2de5a7ad337565d53ac38d0ef09d710d33b7b32756940aa916df0f3fc8",
+  "source_bbox_min": [0.0617948, -0.128661, -0.0614284],
+  "source_bbox_max": [0.245293, 0.0135943, 0.124278],
+  "source_bbox_center": [0.1535439, -0.05753335, 0.0314248],
+  "source_bbox_max_extent": 0.1857064,
+  "target_bbox_max_extent": 0.5,
+  "rotation": [[1,0,0],[0,1,0],[0,0,1]],
+  "formula": "normalized=(scene-center)*(0.5/0.1857064); scene=normalized*(0.1857064/0.5)+center",
+  "native_owner": "pycolmap.Reconstruction.transform(Sim3d) applies the same similarity to cameras and sparse points",
+  "inverse_output_required": true,
+  "physical_scale": "unknown; no metric or ideal cube claim",
+  "native_scale_risks": {
+    "initial_TSDF_voxel_length": 0.1,
+    "initial_TSDF_sdf_trunc": 0.2,
+    "TSDF_depth_trunc": 5,
+    "final_coarse_TSDF_voxel_length": 0.02,
+    "initial_primitive_radius": 0.05,
+    "primitive_radius_min_max": [0.001, 0.5],
+    "meaning": "A spans only five initial voxels at max extent; source-native constants are coarse relative to this object. Keep this limitation without tuning after controls."
+  },
+  "photo_training": ["01.JPG","02.JPG","03.JPG","05.JPG","06.JPG","07.JPG","08.JPG","10.JPG","11.JPG","12.JPG","13.JPG","15.JPG","16.JPG","17.JPG","18.JPG","20.JPG"],
+  "photo_controls": ["04.JPG","09.JPG","14.JPG","19.JPG"],
+  "evaluation_scope": "Keep complete full-field native outputs; compare object observations only inside this frozen raw A bbox after inverse transform. Outside output is unassessed background, with outside fraction reported separately.",
+  "earlier_representation": "A16-r2 extent2 retained NOT RUN: native depth-range incompatibility before priors",
+  "benchmark_changed": false
+}
