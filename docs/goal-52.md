@@ -1,8 +1,8 @@
 # Goal #52: learned-геометрия против классического baseline
 
 Единственная текущая запись [issue #52](https://github.com/Kwentin3/photogrammetry-to-cad/issues/52).
-1 декабря 2026: опыты, CAD, сохранность и независимая приёмка выполнены;
-**публикация завершается**. Допуск владельца «бюджет 1 доллар» включал
+1 декабря 2026: **исследовательская поставка выполнена и опубликована**,
+независимая приёмка PASS, геометрия PARTIAL. Допуск «бюджет 1 доллар» включал
 аренду, диск и трафик. Новые расходы для завершения не нужны.
 
 ## Цель и границы
@@ -107,16 +107,23 @@ parts/HF tool venv удалены после acceptance; архивы/weights/ra
 [рецепт](../examples/learned-room/README.md),
 [таблица](../examples/learned-room/comparison-metrics.csv).
 Owner выдача `D:/Share/Room-learned-geometry-20261201` и ZIP собраны;
-489 файлов/около226MB, ZIP около208MB. Все ZIP entries и source files проверены
-по SHA. Независимый verdict: **research scope PASS, geometry PARTIAL**,
+ZIP около208MB. Все ZIP entries и source files проверены по SHA;
+точные identity/count/hash — в manifest и соседнем verification receipt.
+Независимый verdict: **research scope PASS, geometry PARTIAL**,
 включая отчёт/recipe/CAD3arms/сохранность/освобождение GPU.
 Scoped checks: Python AST, UTF-8/JSON/локальные ссылки,255строк CSV,
 `git diff --check`, неизменность frozen benchmark/consumer и точная JSON
 паритетность всех45 legacy A/B/C строк после расширения finite union.
 Capture-kit CI paths не затронуты. Временные helpers находятся вне Git;
 принятые source/env/support/weights и worktree сохранены для review/replay.
-Обязательные остатки: commit/push/stacked PR и комментарий issue,
-финальная синхронизация source/locators/receipt и ZIP после публикации.
+Опубликован [PR #53](https://github.com/Kwentin3/photogrammetry-to-cad/pull/53)
+поверх открытого #51, base/head проверены. Ссылка и результат добавлены
+[в issue #52](https://github.com/Kwentin3/photogrammetry-to-cad/issues/52#issuecomment-7306904074).
+Ветка опубликована, PR открыт для review; main/старые PR не менялись.
+Source/locators/independent receipt и ZIP синхронизируются с окончательным
+head этой ветки; проверенный точный head записывает manifest выдачи.
+Обязательных научных/вычислительных шагов не осталось. Review/merge PR и
+будущая метрическая продуктовая приёмка не объявляются выполненными.
 
 Следующий вопрос отдельного исследования — native point assistance при тех
 же cached lines/poses. Сокращение point context наблюдается, его причинная
