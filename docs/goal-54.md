@@ -1,8 +1,10 @@
 # Goal #54: пространственная реконструкция на реальном предмете и комнате
 
-**Текущий статус:** четыре направления реально выполнены; геометрия **PARTIAL**.
-GPU удалена после полного backup; заканчиваются независимая приёмка,
-единая упаковка и публикация. До этих шагов весь Goal не завершён.
+**Результат:** четыре направления реально выполнены; геометрия **PARTIAL**.
+Содержательная приёмка, сохранность и lifecycle — PASS. GPU удалена.
+Исследовательская поставка опубликована в [PR #55](https://github.com/Kwentin3/photogrammetry-to-cad/pull/55).
+Закрытие внешней доставки подтверждают source/manifest/ZIP receipts и
+финальная независимая приёмка по путям ниже; они не подменяют геометрию.
 
 Задание — [issue #54](https://github.com/Kwentin3/photogrammetry-to-cad/issues/54).
 [Единый результат](reports/2026-12-01/spatial-reconstruction.md),
@@ -124,19 +126,32 @@ Home CPU task containers0, временные данные выгружены/у
 Два проверенных runtime image с общими слоями1.362GB намеренно сохранены
 для воспроизводимости в лимите2GB. Соседние сервисы не менялись.
 
-## Оставшиеся обязательные шаги
+## Приёмка и внешняя доставка
 
-1. Завершить независимую wholeGoal приёмку (владелец acceptance), устранить
-   конкретные пробелы без новых исследовательских веток.
-2. Единый private package/source/retention manifest/ZIP с SHA readback.
-3. Финальные AST/UTF8/JSON/links/diff checks и raw frozen byte parity.
-   Текущие checks PASS:20Python/2JSON/11Markdown; frozen7rawfiles unchanged.
-   Capture-kit CI paths не затронуты.
-4. Verified commit/push, stacked PR от актуальной разрешённой базы #53,
-   ссылка из issue54. Старые PR не мержить.
-5. После всех пунктов обновить этот статус и закрыть Goal. Geometry PARTIAL
-   и unknown scale сохраняются независимо от готовности исследования.
+Независимая приёмка actual content/science/retention/lifecycle: PASS;
+engineering geometry: PARTIAL. AST20Python/2JSON/11UTF8Markdown-links и
+staged diff checks PASS. Frozen7rawfiles побайтно совпадают с bf803base,
+нового legacy fit не было. Capture-kit CI paths не затронуты.
 
-Следующий шаг: root интегрирует готовую выдачу и отзыв acceptance,
-упаковывает и публикует результат. Окончательный стек остаётся на рассмотрение
-владельца, текущие данные не доказывают готовность модели для изготовления.
+Source branch `goal/54-spatial-reconstruction` опубликована и remote SHA
+проверен; PR55 stacked от открытого #53, старые PR/main не мержились.
+Private package `D:/Share/Spatial-reconstruction-20261201` содержит
+models/controls/metrics, полный source snapshot, MANIFEST.json и retention.json.
+Source snapshot извлекается штатным git archive; computational source после
+actual проверки не меняется, closing metadata не запускает новые опыты.
+
+Финальный checksum и побайтный ZIP readback регистрируются в
+`D:/Share/Spatial-reconstruction-20261201.zip.json`. Независимый final delivery
+verdict с точным source SHA/ZIP/publication — отдельный
+`D:/Share/Spatial-reconstruction-20261201.acceptance.md`. Эти внешние receipts
+позволяют проверить сам опубликованный source/архив без самоссылочного хэша;
+весь Goal закрывается только после их PASS и ссылки на PR из issue54.
+
+Неопределённости результата: независимый физический масштаб/точность,
+конечные границы/проёмы/детали, скрытые стороны и часть topology.
+Отдельно раскрыты traffic deviation и один вспомогательный readonly executor
+cleanupunknown с отсутствием RunId в двух active-status; actual model jobs
+и GPU имеют подтверждённый terminal/release. Новых расчётов для этой поставки нет.
+
+Следующий продуктовый шаг выбирает владелец по результатам. Окончательный
+стек не закреплён, текущие данные не доказывают пригодность для изготовления.

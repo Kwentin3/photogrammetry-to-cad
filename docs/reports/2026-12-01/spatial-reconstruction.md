@@ -378,12 +378,15 @@ API time, полный job 32 s, peak GPU около 2.43 GiB. Время уст
 модели и checkpoints не публикуются в Git.
 
 Все четыре actual направления, spatial assessment и backup/release завершены.
-Curated выдача содержит исходники, STEP/mesh/graphs, full-native interactive
-HTML, контрольные виды, метрики и provenance. Общий ZIP/source manifest,
-независимая финальная приёмка и публикация PR завершаются отдельно; до них
-весь Goal не закрывается. Итоговая геометрия PARTIAL, физический масштаб и
-точность изготовления не приняты. Рекомендация выше предварительная:
-окончательный стек выбирается после рассмотрения владельцем.
+Независимая content/science/retention/lifecycle приёмка — PASS.
+Публикация — [PR #55](https://github.com/Kwentin3/photogrammetry-to-cad/pull/55),
+stacked поверх #53. Curated выдача содержит исходники, STEP/mesh/graphs,
+full-native interactive HTML, контрольные виды, метрики и provenance.
+Source/ZIP manifest и final delivery verdict с exact source SHA регистрируются
+рядом с частным архивом; весь Goal закрывается только после их PASS и ссылки
+из issue54. Итоговая геометрия PARTIAL, физический масштаб и точность
+изготовления не приняты. Рекомендация предварительная, окончательный стек
+выбирается после рассмотрения владельцем.
 
 Операционная оговорка приёмки: одна вспомогательная readonly команда Windows
 завершилась timeout/cleanupunknown; адресный cancel вернул IOException,
