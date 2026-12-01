@@ -1,0 +1,259 @@
+{
+  "format": "connected-dormer-selection-v1",
+  "source_cloud_sha256": "8f06a1add245c140facfa162afeee5f01274a29ba70e910a077c3134c4b4a8a0",
+  "input_freeze_sha256": "c6c6ffc24dcaad0573cd4e47005ec18af783bfb3dec0f7634555b1098666bc00",
+  "manual_preparation_sha256": "25c2f52868b37785ab80c647e622362c75b6c878a6860c7f9281b1f2a23f6f3e",
+  "target": "DTU24 silver dormer cap, three visible macro surfaces top/front/right",
+  "training_view": 25,
+  "control_views": [
+    23,
+    33,
+    46
+  ],
+  "control_role": "Observed photographs, not fitted; all49 views participated in upstream MVS. Preliminary oracle planes have been inspected; these are known-source controls, not blind validation.",
+  "label_order": [
+    "top",
+    "front",
+    "right"
+  ],
+  "outer_vertices": {
+    "T0": {
+      "pixel": [
+        618,
+        120
+      ],
+      "surface": "top"
+    },
+    "T1": {
+      "pixel": [
+        733,
+        138
+      ],
+      "intersection": [
+        "top",
+        "right"
+      ]
+    },
+    "T2": {
+      "pixel": [
+        469,
+        210
+      ],
+      "intersection": [
+        "top",
+        "front"
+      ]
+    },
+    "BL": {
+      "pixel": [
+        505,
+        358
+      ],
+      "surface": "front"
+    },
+    "BC": {
+      "pixel": [
+        623,
+        380
+      ],
+      "intersection": [
+        "front",
+        "right"
+      ]
+    },
+    "BR": {
+      "pixel": [
+        766,
+        282
+      ],
+      "surface": "right"
+    }
+  },
+  "central_vertex": "C: unconstrained intersection of the three fitted planes",
+  "boundary_revision": {
+    "baseline_selection_sha256": "9f2ee68661db4cad023736c8c1dc3025e04e6ff925b0151d9ad424f4b91c42a3",
+    "baseline_cad_sha256": "a678d068f99a9bbb636a809940f153ecdd613963b0c2c0f177cb72e113fd27d4",
+    "changed_training_pixels": {
+      "T0": {
+        "before": [
+          616,
+          114
+        ],
+        "after": [
+          618,
+          120
+        ]
+      },
+      "T1": {
+        "before": [
+          740,
+          133
+        ],
+        "after": [
+          733,
+          138
+        ]
+      },
+      "BL": {
+        "before": [
+          493,
+          365
+        ],
+        "after": [
+          505,
+          358
+        ]
+      },
+      "BC": {
+        "before": [
+          631,
+          388
+        ],
+        "after": [
+          623,
+          380
+        ]
+      }
+    },
+    "reason": "Independent enlarged source-photo review found BL in shadow/gutter, BC on gutter lip, and T0/T1 on the background above the silver panel. Correct only these source-defined finite endpoints; no plane refit, control/GT fitting, new angles or scale. V2 corrected BL/BC, V3 also corrected T0/T1; historical candidates retained.",
+    "controls": "Original controls stay as historical diagnostics; separate cold annotations were frozen before reviewer saw CAD, and are unchanged for re-evaluation. Their errors are not substituted silently."
+  },
+  "faces": [
+    {
+      "id": "top",
+      "outer": [
+        "T0",
+        "T1",
+        "C",
+        "T2"
+      ]
+    },
+    {
+      "id": "front",
+      "outer": [
+        "T2",
+        "C",
+        "BC",
+        "BL"
+      ]
+    },
+    {
+      "id": "right",
+      "outer": [
+        "C",
+        "T1",
+        "BR",
+        "BC"
+      ]
+    }
+  ],
+  "manual_actions": "Three inset surface polygons were selected by an agent before model outputs; six original-photo25 finite endpoints and adjacency chosen by root before CAD. Boundary denotes silver macro surface at gutter junction, not outer gutter rim. Seven control vertices/view selected from source photographs before CAD; uncertain nearly edge-on top in46 remains explicit. No GT, ICP, hidden closure, orthogonalization or equal lengths.",
+  "acceptance": {
+    "representation": {
+      "faces": 3,
+      "shells": 1,
+      "shared_edges": 3,
+      "solids": 0
+    },
+    "photo_control_p95_px_per_view": 8,
+    "photo_control_max_px": 15,
+    "photo_threshold_role": "Internal shape consistency in1600px photographs, not physical/manufacturing tolerance; individual uncertain/occluded vertices must be identified",
+    "reverse_model_to_raw_p95_scene": 1.5,
+    "reverse_threshold_role": "Macro surface consistency with observed ROI, twice the preselected .75 plane fit threshold; source coverage and omitted gutter/relief reported separately",
+    "scale": "Unknown; preserve native coordinates and nominal CAD units without a physical accuracy claim"
+  },
+  "manual_selection_semantic_sha256": "387a8f99f9357095b48b73b47b021102906ca08d3dc3797e73e6dace8bd2a2d1",
+  "historical_control_vertices": {
+    "23": {
+      "T0": [
+        915,
+        86
+      ],
+      "T1": [
+        1033,
+        130
+      ],
+      "T2": [
+        741,
+        154
+      ],
+      "C": [
+        818,
+        198
+      ],
+      "BL": [
+        721,
+        303
+      ],
+      "BC": [
+        797,
+        344
+      ],
+      "BR": [
+        1021,
+        282
+      ]
+    },
+    "33": {
+      "T0": [
+        594,
+        241
+      ],
+      "T1": [
+        714,
+        252
+      ],
+      "T2": [
+        461,
+        293
+      ],
+      "C": [
+        586,
+        311
+      ],
+      "BL": [
+        491,
+        424
+      ],
+      "BC": [
+        613,
+        437
+      ],
+      "BR": [
+        745,
+        372
+      ]
+    },
+    "46": {
+      "T0": [
+        485,
+        365
+      ],
+      "T1": [
+        621,
+        367
+      ],
+      "T2": [
+        387,
+        385
+      ],
+      "C": [
+        521,
+        383
+      ],
+      "BL": [
+        425,
+        500
+      ],
+      "BC": [
+        561,
+        499
+      ],
+      "BR": [
+        656,
+        477
+      ]
+    }
+  },
+  "current_observed_controls": "observed-controls.json; cold source annotations with explicit uncertainty/occlusion, assessed separately by dormer_controls.py. Historical initial marks above are retained solely for diagnostics."
+}

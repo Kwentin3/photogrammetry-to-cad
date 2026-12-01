@@ -1,5 +1,14 @@
 # Из съёмки в CAD
 
+В [Goal #56](docs/goal-56.md) принят модельный этап: [три связанные панели DTU24
+в STEP](examples/connected-cad/accepted/model.step), [редактируемые параметры](examples/connected-cad/accepted/parameters.json)
+и [практический рецепт](examples/connected-cad/README.md). [Проверка формы и
+ограничения](docs/reports/2026-12-01/connected-dormer-56.md): агентная разметка
+границ явная, масштаб и точность изготовления не аттестованы. Комната остаётся
+PARTIAL. Отдельный бюджет GPU до$1 использован; инстанс удалён после backup.
+Native Point2CAD проверен, весь пакет принят; [поставка — PR57](https://github.com/Kwentin3/photogrammetry-to-cad/pull/57).
+Финальное состояние и границы — в Goal56.
+
 В [Goal #54](docs/goal-54.md) реально проверены четыре пути от облака/фото
 к пространственной геометрии на Dice и сохранённой комнате: NerVE,
 Point-SAM → analytic surfaces, CAD-Recode → исполняемый CadQuery/STEP,

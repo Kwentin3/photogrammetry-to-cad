@@ -1,0 +1,34 @@
+{
+  "annotation_units": "pixels at1040x780; multiply by4 for originals",
+  "annotation_estimated_uncertainty_original_px": 16,
+  "independence": "Twelve new approximate frame-side junction clicks after finalv4 STEP and all geometry inputs froze; originals inspected without new candidate overlay. Known regression photographs, not blind data; all photographs participated upstream SfM/dense. These uncertain white-strip/PVC junctions are a visual proxy, not hidden rough opening or physical ground truth. No geometry tuning after this annotation.",
+  "views": [
+    {
+      "image": "IMG_20261126_093759.jpg",
+      "target_segments": {
+        "top": [[166,204],[455,185]],
+        "right": [[455,185],[454,444]],
+        "sill": [[454,444],[179,425]],
+        "left": [[179,425],[166,204]]
+      }
+    },
+    {
+      "image": "IMG_20261126_093803.jpg",
+      "target_segments": {
+        "top": [[361,283],[615,240]],
+        "right": [[615,240],[611,500]],
+        "sill": [[611,500],[363,465]],
+        "left": [[363,465],[361,283]]
+      }
+    },
+    {
+      "image": "IMG_20261126_093805.jpg",
+      "target_segments": {
+        "top": [[499,235],[770,153]],
+        "right": [[770,153],[753,452]],
+        "sill": [[753,452],[497,407]],
+        "left": [[497,407],[499,235]]
+      }
+    }
+  ]
+}

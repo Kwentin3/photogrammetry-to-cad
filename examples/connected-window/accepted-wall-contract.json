@@ -1,0 +1,10 @@
+{
+  "meaning": "Root-authorized final probe: reuse exact accepted Goal50 A-depth wall plane and raw source point IDs. This contract imports neither old manual hole nor old adjacent-wall geometry.",
+  "source_report_sha256": "feafd8efc8fd3b8fea2d4dd1303b78408519d5ed00f85d0bfab4a3f5643a9944",
+  "source_indices_sha256": "17d2c199c61331285aa0ff3d40c4409547497832da0bb17291ac44c48d4b533e",
+  "source_cloud_sha256": "031b5ad476468b8dbc3fa48d2ff369eff178556f9b0fa803b9db14322c896902",
+  "source_scene_sha256": "9c3d3d671c8effa277d04ec94e7c3bf7b69c6bf04765bda463ea2f82516debaa",
+  "original_surface_id": "wall_rois",
+  "old_hole_imported": false,
+  "product_verdict": "PARTIAL; exact source binding does not establish correct connected shape"
+}

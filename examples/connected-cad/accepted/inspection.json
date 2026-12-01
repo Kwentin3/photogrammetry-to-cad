@@ -1,0 +1,90 @@
+{
+  "format": "open-patch-v1",
+  "parameters_sha256": "a8e032d352a75a6d35f811c7e6e7041a5b8d4c2cc5f30afdae649dee82848849",
+  "step_sha256": "cfdc746b934789e35f7e0608121705281c5c3db8cdab8645ae92795e00ae3877",
+  "build123d": "0.13.0",
+  "OCP": "8.0.1.1",
+  "scale": {
+    "status": "unknown",
+    "nominal_mm_per_scene_unit": 1
+  },
+  "scene_transform": [
+    [
+      1,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      1
+    ]
+  ],
+  "before": {
+    "valid": true,
+    "faces": 3,
+    "edges": 9,
+    "wires": 3,
+    "shells": 1,
+    "solids": 0,
+    "holes": 0,
+    "shared_edges": 3,
+    "area_nominal_mm2": 5430.100116004385,
+    "bounds_min_nominal_mm": [
+      -129.53436537482082,
+      -98.31700660342204,
+      553.4447984012779
+    ],
+    "bounds_max_nominal_mm": [
+      -44.550009900464886,
+      -14.26039159831602,
+      605.6780406431617
+    ],
+    "extents_nominal_mm": [
+      84.98435547435594,
+      84.05661500510602,
+      52.23324224188377
+    ]
+  },
+  "step_readback": {
+    "valid": true,
+    "faces": 3,
+    "edges": 9,
+    "wires": 3,
+    "shells": 1,
+    "solids": 0,
+    "holes": 0,
+    "shared_edges": 3,
+    "area_nominal_mm2": 5430.100116004484,
+    "bounds_min_nominal_mm": [
+      -129.53436537480093,
+      -98.31700660342,
+      553.44479840127
+    ],
+    "bounds_max_nominal_mm": [
+      -44.55000990044149,
+      -14.26039159831,
+      605.67804064316
+    ],
+    "extents_nominal_mm": [
+      84.98435547435943,
+      84.05661500511,
+      52.233242241890025
+    ]
+  },
+  "claim": "Open CAD representation only; physical scale, hidden boundaries and thickness unresolved"
+}

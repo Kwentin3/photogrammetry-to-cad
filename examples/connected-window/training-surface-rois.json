@@ -1,0 +1,28 @@
+{
+  "meaning": "Address mixed native-label support: select visible white strips in two training photos, excluding broad PVC front-field where possible. Agent semantic assistance, not native automatic segmentation. Both views intersect, with existing4originalpx depth-owner selection.",
+  "manual_actions": "32additional narrow-surface ROI vertices across2training photographs. Wall ROIs reuse8+8 existing vertices from Goal50 selection. Chosen after first native/raw candidate diagnosis; known controls remain regression, never blind. Plane coefficients, 3Dvertices and90degree constraints are not supplied.",
+  "combination": {"sill": "union_visible_rois"},
+  "sill_combination_reason": "Actual source diagnostic: ROI-only admits1582/1205points, existing depth owner admits126/73, intersection only1. Retain points visible in either explicit sill ROI, instead of requiring the same narrow-surface points to survive both nearest-depth masks. This changes the selector contract explicitly; it does not relax the depth owner or invent points. Other surfaces retain intersection.",
+  "views": [
+    {
+      "image": "IMG_20261126_093748.jpg",
+      "surface_rois": {
+        "wall": [[[76,182],[155,182],[178,405],[95,420]],[[483,173],[580,165],[580,395],[482,395]]],
+        "top": [[[210,203],[435,205],[435,208],[211,208]]],
+        "left": [[[190,217],[200,221],[211,378],[205,384]]],
+        "right": [[[449,220],[453,220],[456,375],[451,375]]],
+        "sill": [[[222,392],[440,391],[447,397],[221,398]]]
+      }
+    },
+    {
+      "image": "IMG_20261126_093750.jpg",
+      "surface_rois": {
+        "wall": [[[45,130],[116,139],[143,391],[76,400]],[[480,130],[585,125],[585,377],[482,380]]],
+        "top": [[[165,155],[438,166],[437,171],[164,162]]],
+        "left": [[[147,169],[157,175],[177,357],[169,364]]],
+        "right": [[[452,179],[455,179],[454,370],[450,370]]],
+        "sill": [[[187,374],[441,384],[447,388],[185,380]]]
+      }
+    }
+  ]
+}

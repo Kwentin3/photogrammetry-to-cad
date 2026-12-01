@@ -1,0 +1,1150 @@
+{
+  "goal": 56,
+  "dataset": "DTU MVS 2014",
+  "scene": "scan24",
+  "selection_status": "selected before model outputs; inputs frozen",
+  "object": "real photographed architectural scale model; bounded candidate is three visible faces of its silver dormer cap",
+  "primary_source": "https://roboimagedata.compute.dtu.dk/?page_id=36",
+  "rights_source": "https://roboimagedata.compute.dtu.dk/",
+  "rights": "Author-provided freely available citeware; cite Jensen et al., Large Scale Multi-view Stereopsis Evaluation, CVPR 2014. No SPDX redistribution license asserted. Raw data and reference remain outside Git.",
+  "source_readme": "SampleSet.zip::SampleSet/ReadMe.txt",
+  "source_readme_sha256": "2d437c34541be6110f2bbfafb399681e823d8ed775f461575e9ba941a3e08ea3",
+  "training_overlap": "unknown; not claimed to be an unseen benchmark",
+  "photos": {
+    "archive": "https://roboimagedata2.compute.dtu.dk/data/MVS/Rectified.zip",
+    "member_pattern": "Rectified/scan24/rect_001..049_3_r5000.png",
+    "count": 49,
+    "size": [
+      1600,
+      1200
+    ],
+    "lighting": 3,
+    "lighting_reason": "Official ReadMe identifies _3_ as the most diffuse lighting; same l3 as selected MVS result.",
+    "bytes": 117487628
+  },
+  "input_cloud": {
+    "archive": "https://roboimagedata2.compute.dtu.dk/data/MVS/Points_MVS.zip",
+    "member": "Points/tola/tola024_l3.ply",
+    "role": "precomputed photogrammetric MVS result; not structured-light reference",
+    "bytes": 22277175,
+    "compressed_bytes": 19156902,
+    "points": 825071,
+    "fields": [
+      "xyz_float32",
+      "normal_float32",
+      "diffuse_RGB_uint8"
+    ],
+    "sha256": "8f06a1add245c140facfa162afeee5f01274a29ba70e910a077c3134c4b4a8a0",
+    "crc32": "d3b8b826",
+    "transform": "none; original native vertex order retained",
+    "color_observation": "All 825071 native RGB values and all selected 35329 ROI RGB values are [255,255,255]; field presence is not observed color. A separate photograph-projected RGB variant changes neither XYZ nor source IDs."
+  },
+  "cameras": {
+    "archive": "https://roboimagedata2.compute.dtu.dk/data/MVS/SampleSet.zip",
+    "member_pattern": "SampleSet/MVS Data/Calibration/cal18/pos_001..049.txt",
+    "count": 49,
+    "convention": "homogeneous pixel = P @ [X,Y,Z,1]",
+    "normalized_json_sha256": "fd5f7337319cc282b38f0650bf3cf8bd337126115970408b596f6ac52aeaf20d",
+    "inherited_reference_caveat": "Official right-camera projections and MVS clouds use the structured-light frame. Calibration/registration is inherited, not independently estimated here. No fresh GT ICP or GT-driven fitting."
+  },
+  "input_freeze": {
+    "receipt_files": 100,
+    "receipt_payload_bytes": 139775568,
+    "receipt_sha256": "47246867abd1d82ac2db2c0e211f0abd9cb3785d68b1c875556cd1116dcd2a07",
+    "freeze_sha256": "c6c6ffc24dcaad0573cd4e47005ec18af783bfb3dec0f7634555b1098666bc00",
+    "GT_downloaded": false,
+    "new_model_predictions": false
+  },
+  "bounded_candidate": {
+    "source_view": 25,
+    "polygon_xy": [
+      [
+        467,
+        210
+      ],
+      [
+        615,
+        112
+      ],
+      [
+        740,
+        132
+      ],
+      [
+        775,
+        298
+      ],
+      [
+        633,
+        399
+      ],
+      [
+        493,
+        376
+      ]
+    ],
+    "source_point_ids": 35329,
+    "selection_sha256": "a745f1a1c4c6b765f69e6063d93bab7d08bfed479065223ddc27bad19fb55301",
+    "id_semantics": "zero-based native PLY vertex indices",
+    "selection_role": "manual agent observation ROI only; not surface segmentation or fitted CAD",
+    "expected_surfaces": [
+      "top cap plane",
+      "front cladding plane",
+      "right cladding plane"
+    ],
+    "expected_connections": [
+      "top/front edge",
+      "top/right edge",
+      "front/right edge"
+    ],
+    "missing": [
+      "hidden rear and bottom",
+      "independent control dimensions",
+      "manufacturing accuracy"
+    ],
+    "caveat": "Single-view projection ROI may include occluded roof, boundary strips and gutters. Downstream selection must account for this; a display crop is not a physical boundary."
+  },
+  "reference": {
+    "archive": "https://roboimagedata2.compute.dtu.dk/data/MVS/Points.zip",
+    "member": "Points/stl/stl024_total.ply",
+    "role": "structured-light reference for separately labeled evaluation only; forbidden as primary cloud or segmentation input",
+    "bytes": 139567352,
+    "compressed_bytes": 76970084,
+    "status": "Acquired after main manual CAD and input freeze; reference evaluation only, not input, labels or GT fitting",
+    "transfer_receipt": "reference/reference-receipt.json",
+    "transfer_cleanup": "confirmed; executor status active empty and pending zero",
+    "sha256": "963f2893d40d72957acdeb0affcd8aaa888408b180f5a62b62af747554ba4665",
+    "points": 5169152,
+    "first_timeout_receipt": "reference/reference-transfer-receipt.json"
+  },
+  "private_artifact_layout": "object-data/dtu24/{inputs,reference,verification}; owner WORK root is provided outside public Git",
+  "acceptance_limits": "Data preparation only. No reconstruction algorithm comparison, segmentation success, CAD completeness, physical scale or product acceptance implied.",
+  "preparation_recipe": {
+    "script": "scripts/prepare_dtu_dormer.py",
+    "schema": "exact native payloads plus derived observation ROI; no segmentation or model invocation",
+    "workers": 4,
+    "max_seconds": 180,
+    "max_payload_mib": 250,
+    "max_disk_mib": 1000,
+    "GT_download": false,
+    "dependencies": [
+      "numpy",
+      "Pillow",
+      "matplotlib",
+      "fsspec[http]"
+    ],
+    "source_ids_sha256": "8789594e64464fb3328b81835692e36860ed69a27bb0633cabe3eaa95b78854c"
+  },
+  "frozen_acquisition_record": {
+    "goal": 56,
+    "dataset": "DTU MVS 2014 scan24",
+    "lighting": 3,
+    "acquisition": "real physical model, multiview images",
+    "input_cloud": "inputs/photogrammetry/tola024_l3.ply",
+    "cloud_source_role": "photogrammetric Tola MVS method, never STL reference",
+    "reference_downloaded": false,
+    "files": "use input_files from this descriptor",
+    "seconds": 47.5440399646759
+  },
+  "frozen_input_record": {
+    "points": 825071,
+    "finite_points": 825071,
+    "bbox_min_native": [
+      -200.4687957763672,
+      -215.6817169189453,
+      468.4316711425781
+    ],
+    "bbox_max_native": [
+      97.2200698852539,
+      230.42762756347656,
+      850.0840454101562
+    ],
+    "native_units": "dataset evaluation reports mm; not independently validated manufacturing scale",
+    "cloud_fields": [
+      "xyz_float32",
+      "normal_float32",
+      "RGB_uint8"
+    ],
+    "camera_count": 49,
+    "photo_count": 49,
+    "photo_size": [
+      1600,
+      1200
+    ],
+    "lighting": 3,
+    "source_cloud_method": "Tola MVS, dataset precomputed l3",
+    "camera_sha256": "fd5f7337319cc282b38f0650bf3cf8bd337126115970408b596f6ac52aeaf20d",
+    "input_cloud_sha256": "8f06a1add245c140facfa162afeee5f01274a29ba70e910a077c3134c4b4a8a0",
+    "input_sha_manifest_sha256": "47246867abd1d82ac2db2c0e211f0abd9cb3785d68b1c875556cd1116dcd2a07",
+    "reference_input": false,
+    "GT_downloaded_at_freeze": false,
+    "new_segmentation_predictions_at_freeze": false,
+    "visuals": [
+      "verification/photos-contact-sheet.jpg",
+      "verification/cloud-projection-001.jpg",
+      "verification/cloud-projection-025.jpg",
+      "verification/cloud-projection-049.jpg"
+    ]
+  },
+  "input_files": [
+    {
+      "path": "inputs/calibration/ReadMe.txt",
+      "source_archive": "https://roboimagedata2.compute.dtu.dk/data/MVS/SampleSet.zip",
+      "source_member": "SampleSet/ReadMe.txt",
+      "bytes": 3648,
+      "compressed_bytes": 1721,
+      "crc32": "eab38388",
+      "sha256": "2d437c34541be6110f2bbfafb399681e823d8ed775f461575e9ba941a3e08ea3"
+    },
+    {
+      "path": "inputs/calibration/pos_001.txt",
+      "source_archive": "https://roboimagedata2.compute.dtu.dk/data/MVS/SampleSet.zip",
+      "source_member": "SampleSet/MVS Data/Calibration/cal18/pos_001.txt",
+      "bytes": 139,
+      "compressed_bytes": 91,
+      "crc32": "1d2e855c",
+      "sha256": "892234b937d511d0e10ab80f7832f2e3316a032aa0221db264c795169273ba20"
+    },
+    {
+      "path": "inputs/calibration/pos_002.txt",
+      "source_archive": "https://roboimagedata2.compute.dtu.dk/data/MVS/SampleSet.zip",
+      "source_member": "SampleSet/MVS Data/Calibration/cal18/pos_002.txt",
+      "bytes": 142,
+      "compressed_bytes": 92,
+      "crc32": "496ae13d",
+      "sha256": "ad57a8e6042f616d7c225d944fe5b01ecbfedfcb8fea3148e776139c0a79045a"
+    },
+    {
+      "path": "inputs/calibration/pos_003.txt",
+      "source_archive": "https://roboimagedata2.compute.dtu.dk/data/MVS/SampleSet.zip",
+      "source_member": "SampleSet/MVS Data/Calibration/cal18/pos_003.txt",
+      "bytes": 144,
+      "compressed_bytes": 93,
+      "crc32": "5cfd1414",
+      "sha256": "2ae1bd34ae18b7595cf0c3125aa5d669f69775a885b69ee9e8426cabcba491cb"
+    },
+    {
+      "path": "inputs/calibration/pos_004.txt",
+      "source_archive": "https://roboimagedata2.compute.dtu.dk/data/MVS/SampleSet.zip",
+      "source_member": "SampleSet/MVS Data/Calibration/cal18/pos_004.txt",
+      "bytes": 144,
+      "compressed_bytes": 94,
+      "crc32": "519721e7",
+      "sha256": "b34fbd8b584ee6085ed59ad2656e46dc3abe9fdc0d09b310228a87bd141ff34d"
+    },
+    {
+      "path": "inputs/calibration/pos_005.txt",
+      "source_archive": "https://roboimagedata2.compute.dtu.dk/data/MVS/SampleSet.zip",
+      "source_member": "SampleSet/MVS Data/Calibration/cal18/pos_005.txt",
+      "bytes": 147,
+      "compressed_bytes": 97,
+      "crc32": "76a14f6a",
+      "sha256": "54d049c6e0b234ec949e1902d89eec33587f8ad4a53fd7df648ae3707d493642"
+    },
+    {
+      "path": "inputs/calibration/pos_006.txt",
+      "source_archive": "https://roboimagedata2.compute.dtu.dk/data/MVS/SampleSet.zip",
+      "source_member": "SampleSet/MVS Data/Calibration/cal18/pos_006.txt",
+      "bytes": 146,
+      "compressed_bytes": 95,
+      "crc32": "5e51a3e9",
+      "sha256": "d51df3a6d0055c8a01cad8f2f50811594e64360b561ece2f25b54d2bfe1c88b0"
+    },
+    {
+      "path": "inputs/calibration/pos_007.txt",
+      "source_archive": "https://roboimagedata2.compute.dtu.dk/data/MVS/SampleSet.zip",
+      "source_member": "SampleSet/MVS Data/Calibration/cal18/pos_007.txt",
+      "bytes": 146,
+      "compressed_bytes": 95,
+      "crc32": "cf31e638",
+      "sha256": "eba9bcfb252b997348c9cae16a39dad829a29969bc939e681b55cfc0a36dbe46"
+    },
+    {
+      "path": "inputs/calibration/pos_008.txt",
+      "source_archive": "https://roboimagedata2.compute.dtu.dk/data/MVS/SampleSet.zip",
+      "source_member": "SampleSet/MVS Data/Calibration/cal18/pos_008.txt",
+      "bytes": 145,
+      "compressed_bytes": 96,
+      "crc32": "cc2c4437",
+      "sha256": "a04b1d0ea0d80980585b562dad17c283cc6e9564996b9fca352bbe6cdf9e3893"
+    },
+    {
+      "path": "inputs/calibration/pos_009.txt",
+      "source_archive": "https://roboimagedata2.compute.dtu.dk/data/MVS/SampleSet.zip",
+      "source_member": "SampleSet/MVS Data/Calibration/cal18/pos_009.txt",
+      "bytes": 144,
+      "compressed_bytes": 94,
+      "crc32": "77daf6ef",
+      "sha256": "db1e23ced12f7bf5ca24e46b402dcaace98481a4ff2158d53747bcdac91184c2"
+    },
+    {
+      "path": "inputs/calibration/pos_010.txt",
+      "source_archive": "https://roboimagedata2.compute.dtu.dk/data/MVS/SampleSet.zip",
+      "source_member": "SampleSet/MVS Data/Calibration/cal18/pos_010.txt",
+      "bytes": 145,
+      "compressed_bytes": 94,
+      "crc32": "88552adb",
+      "sha256": "ecc3a331d36a3bc4d8b1c739fb24184a590f017498d2268ab0d52e42a56f6a23"
+    },
+    {
+      "path": "inputs/calibration/pos_011.txt",
+      "source_archive": "https://roboimagedata2.compute.dtu.dk/data/MVS/SampleSet.zip",
+      "source_member": "SampleSet/MVS Data/Calibration/cal18/pos_011.txt",
+      "bytes": 144,
+      "compressed_bytes": 92,
+      "crc32": "7df3c829",
+      "sha256": "a64e9a8a2f4e3408740366f7047c6c9b8b6acd86444ec18af75a07e96fd760d1"
+    },
+    {
+      "path": "inputs/calibration/pos_012.txt",
+      "source_archive": "https://roboimagedata2.compute.dtu.dk/data/MVS/SampleSet.zip",
+      "source_member": "SampleSet/MVS Data/Calibration/cal18/pos_012.txt",
+      "bytes": 144,
+      "compressed_bytes": 94,
+      "crc32": "a3e79c81",
+      "sha256": "67858dd75353b8ddaa837d11cfb193d14afb68af7f184274bd55fe3ea5631591"
+    },
+    {
+      "path": "inputs/calibration/pos_013.txt",
+      "source_archive": "https://roboimagedata2.compute.dtu.dk/data/MVS/SampleSet.zip",
+      "source_member": "SampleSet/MVS Data/Calibration/cal18/pos_013.txt",
+      "bytes": 145,
+      "compressed_bytes": 94,
+      "crc32": "e7882328",
+      "sha256": "8f8975bb6e790a4b81a2d9adc62b9c2c074228558e7baae2b3fb4948ff7eb93b"
+    },
+    {
+      "path": "inputs/calibration/pos_014.txt",
+      "source_archive": "https://roboimagedata2.compute.dtu.dk/data/MVS/SampleSet.zip",
+      "source_member": "SampleSet/MVS Data/Calibration/cal18/pos_014.txt",
+      "bytes": 145,
+      "compressed_bytes": 94,
+      "crc32": "88cd0002",
+      "sha256": "52df3cbc7fb79d2f4e010158f495a144778e899d7a35618ec43177c162ecdb27"
+    },
+    {
+      "path": "inputs/calibration/pos_015.txt",
+      "source_archive": "https://roboimagedata2.compute.dtu.dk/data/MVS/SampleSet.zip",
+      "source_member": "SampleSet/MVS Data/Calibration/cal18/pos_015.txt",
+      "bytes": 145,
+      "compressed_bytes": 95,
+      "crc32": "e8dc79a1",
+      "sha256": "267e5f2517fefc205492668df0d7585d9d1d3ceafa68f75712988a40a6479148"
+    },
+    {
+      "path": "inputs/calibration/pos_016.txt",
+      "source_archive": "https://roboimagedata2.compute.dtu.dk/data/MVS/SampleSet.zip",
+      "source_member": "SampleSet/MVS Data/Calibration/cal18/pos_016.txt",
+      "bytes": 144,
+      "compressed_bytes": 95,
+      "crc32": "2756080f",
+      "sha256": "622056133b5268797c11f7a2f9b26ada9de9afc02e992f50ea32aa0a691ec0e8"
+    },
+    {
+      "path": "inputs/calibration/pos_017.txt",
+      "source_archive": "https://roboimagedata2.compute.dtu.dk/data/MVS/SampleSet.zip",
+      "source_member": "SampleSet/MVS Data/Calibration/cal18/pos_017.txt",
+      "bytes": 146,
+      "compressed_bytes": 95,
+      "crc32": "cf711456",
+      "sha256": "10be00b1e1321d0e7308dfb63e3355db51899bfc1b5a5283d881bc1243e86783"
+    },
+    {
+      "path": "inputs/calibration/pos_018.txt",
+      "source_archive": "https://roboimagedata2.compute.dtu.dk/data/MVS/SampleSet.zip",
+      "source_member": "SampleSet/MVS Data/Calibration/cal18/pos_018.txt",
+      "bytes": 146,
+      "compressed_bytes": 95,
+      "crc32": "e2fcd85d",
+      "sha256": "f8add6c54af0fc99d08e6c3f234767ae1eaa06f936a9bdb5d40838dd1cc60cfa"
+    },
+    {
+      "path": "inputs/calibration/pos_019.txt",
+      "source_archive": "https://roboimagedata2.compute.dtu.dk/data/MVS/SampleSet.zip",
+      "source_member": "SampleSet/MVS Data/Calibration/cal18/pos_019.txt",
+      "bytes": 146,
+      "compressed_bytes": 95,
+      "crc32": "b7019094",
+      "sha256": "570333481a91c7776e8da0e3e2228c542a512eb1ee202d5d931aa93d368fd966"
+    },
+    {
+      "path": "inputs/calibration/pos_020.txt",
+      "source_archive": "https://roboimagedata2.compute.dtu.dk/data/MVS/SampleSet.zip",
+      "source_member": "SampleSet/MVS Data/Calibration/cal18/pos_020.txt",
+      "bytes": 144,
+      "compressed_bytes": 94,
+      "crc32": "260d5af5",
+      "sha256": "bf2344171ffa41969c9761ddbe1c1c097e12070b749673afe4022d959083bcd1"
+    },
+    {
+      "path": "inputs/calibration/pos_021.txt",
+      "source_archive": "https://roboimagedata2.compute.dtu.dk/data/MVS/SampleSet.zip",
+      "source_member": "SampleSet/MVS Data/Calibration/cal18/pos_021.txt",
+      "bytes": 145,
+      "compressed_bytes": 95,
+      "crc32": "7b625871",
+      "sha256": "a2e29b287e903d097c8e8673cfa9af29610e92cfb7d148163f59f01f6535fbe4"
+    },
+    {
+      "path": "inputs/calibration/pos_022.txt",
+      "source_archive": "https://roboimagedata2.compute.dtu.dk/data/MVS/SampleSet.zip",
+      "source_member": "SampleSet/MVS Data/Calibration/cal18/pos_022.txt",
+      "bytes": 146,
+      "compressed_bytes": 95,
+      "crc32": "4bfc7de2",
+      "sha256": "0472bff960feb6e256949e9376de19875b6f1311d4ece06d0eb97f292513e5c6"
+    },
+    {
+      "path": "inputs/calibration/pos_023.txt",
+      "source_archive": "https://roboimagedata2.compute.dtu.dk/data/MVS/SampleSet.zip",
+      "source_member": "SampleSet/MVS Data/Calibration/cal18/pos_023.txt",
+      "bytes": 145,
+      "compressed_bytes": 95,
+      "crc32": "515c504e",
+      "sha256": "7b6e4f73b727ef3c83947f09f2a9d74d6eb0d7071ec375eeb380e2eb39882014"
+    },
+    {
+      "path": "inputs/calibration/pos_024.txt",
+      "source_archive": "https://roboimagedata2.compute.dtu.dk/data/MVS/SampleSet.zip",
+      "source_member": "SampleSet/MVS Data/Calibration/cal18/pos_024.txt",
+      "bytes": 144,
+      "compressed_bytes": 94,
+      "crc32": "6925708f",
+      "sha256": "cb030dcd9eff73a611c7bd986ca1be5d050905d789ee9f36e2a473b53ddaacd3"
+    },
+    {
+      "path": "inputs/calibration/pos_025.txt",
+      "source_archive": "https://roboimagedata2.compute.dtu.dk/data/MVS/SampleSet.zip",
+      "source_member": "SampleSet/MVS Data/Calibration/cal18/pos_025.txt",
+      "bytes": 145,
+      "compressed_bytes": 95,
+      "crc32": "4fe374a6",
+      "sha256": "a6773cd522ad09d663bb9612477342cda3a930c223ec10493935ef4cf00f549a"
+    },
+    {
+      "path": "inputs/calibration/pos_026.txt",
+      "source_archive": "https://roboimagedata2.compute.dtu.dk/data/MVS/SampleSet.zip",
+      "source_member": "SampleSet/MVS Data/Calibration/cal18/pos_026.txt",
+      "bytes": 146,
+      "compressed_bytes": 97,
+      "crc32": "0e1cd33b",
+      "sha256": "cffb3b8bdda10f8509d457ae23e2841a81d93ba75d878552e8aeb37feea21d10"
+    },
+    {
+      "path": "inputs/calibration/pos_027.txt",
+      "source_archive": "https://roboimagedata2.compute.dtu.dk/data/MVS/SampleSet.zip",
+      "source_member": "SampleSet/MVS Data/Calibration/cal18/pos_027.txt",
+      "bytes": 144,
+      "compressed_bytes": 95,
+      "crc32": "bc658343",
+      "sha256": "52a871abf5aaf2956603339d87b6baeb6576eaf14ee910582a699e09e5069660"
+    },
+    {
+      "path": "inputs/calibration/pos_028.txt",
+      "source_archive": "https://roboimagedata2.compute.dtu.dk/data/MVS/SampleSet.zip",
+      "source_member": "SampleSet/MVS Data/Calibration/cal18/pos_028.txt",
+      "bytes": 146,
+      "compressed_bytes": 94,
+      "crc32": "954dd0c8",
+      "sha256": "e0b30d843e30842e7525adbef54fdecc916b68ba7b07997b1cd480bc1583eae1"
+    },
+    {
+      "path": "inputs/calibration/pos_029.txt",
+      "source_archive": "https://roboimagedata2.compute.dtu.dk/data/MVS/SampleSet.zip",
+      "source_member": "SampleSet/MVS Data/Calibration/cal18/pos_029.txt",
+      "bytes": 146,
+      "compressed_bytes": 95,
+      "crc32": "56cbe420",
+      "sha256": "fd40437296bca421aeb75a9a82f09c772d96d41725077994a639f09f7a98c037"
+    },
+    {
+      "path": "inputs/calibration/pos_030.txt",
+      "source_archive": "https://roboimagedata2.compute.dtu.dk/data/MVS/SampleSet.zip",
+      "source_member": "SampleSet/MVS Data/Calibration/cal18/pos_030.txt",
+      "bytes": 147,
+      "compressed_bytes": 93,
+      "crc32": "45af0fba",
+      "sha256": "998e13d9b6daea39e071690834b38c4295152095dde92ef32b79d125bca5a9ae"
+    },
+    {
+      "path": "inputs/calibration/pos_031.txt",
+      "source_archive": "https://roboimagedata2.compute.dtu.dk/data/MVS/SampleSet.zip",
+      "source_member": "SampleSet/MVS Data/Calibration/cal18/pos_031.txt",
+      "bytes": 147,
+      "compressed_bytes": 96,
+      "crc32": "be7e9523",
+      "sha256": "9c716db26fdb3efd45dde164ec138c6e3c06b5e5723f9aaf4b2effb9b6432eb3"
+    },
+    {
+      "path": "inputs/calibration/pos_032.txt",
+      "source_archive": "https://roboimagedata2.compute.dtu.dk/data/MVS/SampleSet.zip",
+      "source_member": "SampleSet/MVS Data/Calibration/cal18/pos_032.txt",
+      "bytes": 147,
+      "compressed_bytes": 94,
+      "crc32": "a1d720d9",
+      "sha256": "65f67822f110120233daa92539efe761b3c3e9ac11020dc03aac527a3a2563f6"
+    },
+    {
+      "path": "inputs/calibration/pos_033.txt",
+      "source_archive": "https://roboimagedata2.compute.dtu.dk/data/MVS/SampleSet.zip",
+      "source_member": "SampleSet/MVS Data/Calibration/cal18/pos_033.txt",
+      "bytes": 145,
+      "compressed_bytes": 95,
+      "crc32": "c7b5b141",
+      "sha256": "21b3210c9c20c8630bc8266f31a1b963457da99f9e465bebe54d4ab83cec64d8"
+    },
+    {
+      "path": "inputs/calibration/pos_034.txt",
+      "source_archive": "https://roboimagedata2.compute.dtu.dk/data/MVS/SampleSet.zip",
+      "source_member": "SampleSet/MVS Data/Calibration/cal18/pos_034.txt",
+      "bytes": 144,
+      "compressed_bytes": 93,
+      "crc32": "0086959c",
+      "sha256": "0691a51e3064fc67fe03bbfce187dca504bb868fd3916086fd02a62fbc31dfd3"
+    },
+    {
+      "path": "inputs/calibration/pos_035.txt",
+      "source_archive": "https://roboimagedata2.compute.dtu.dk/data/MVS/SampleSet.zip",
+      "source_member": "SampleSet/MVS Data/Calibration/cal18/pos_035.txt",
+      "bytes": 144,
+      "compressed_bytes": 94,
+      "crc32": "8b21d414",
+      "sha256": "ff44bd66caf7d030df84339d918b491968b0793860eee0b13bea4eed72221ed4"
+    },
+    {
+      "path": "inputs/calibration/pos_036.txt",
+      "source_archive": "https://roboimagedata2.compute.dtu.dk/data/MVS/SampleSet.zip",
+      "source_member": "SampleSet/MVS Data/Calibration/cal18/pos_036.txt",
+      "bytes": 146,
+      "compressed_bytes": 96,
+      "crc32": "7854fed9",
+      "sha256": "daab32a8b8a9ff58fc9958ebc8fc59be0314e6da7b52799e03f5d1b6c678ece9"
+    },
+    {
+      "path": "inputs/calibration/pos_037.txt",
+      "source_archive": "https://roboimagedata2.compute.dtu.dk/data/MVS/SampleSet.zip",
+      "source_member": "SampleSet/MVS Data/Calibration/cal18/pos_037.txt",
+      "bytes": 146,
+      "compressed_bytes": 94,
+      "crc32": "cfe535b6",
+      "sha256": "fb110d34849d380b071c8e970e4274895643eeb4693254017a502a1baa43329a"
+    },
+    {
+      "path": "inputs/calibration/pos_038.txt",
+      "source_archive": "https://roboimagedata2.compute.dtu.dk/data/MVS/SampleSet.zip",
+      "source_member": "SampleSet/MVS Data/Calibration/cal18/pos_038.txt",
+      "bytes": 144,
+      "compressed_bytes": 94,
+      "crc32": "efea3c9c",
+      "sha256": "e234e914afa7c250f4370d6035165e5af4287fdbfc6db5a739dbf0696f8c0e0b"
+    },
+    {
+      "path": "inputs/calibration/pos_039.txt",
+      "source_archive": "https://roboimagedata2.compute.dtu.dk/data/MVS/SampleSet.zip",
+      "source_member": "SampleSet/MVS Data/Calibration/cal18/pos_039.txt",
+      "bytes": 146,
+      "compressed_bytes": 94,
+      "crc32": "ff5700f2",
+      "sha256": "5e5a9ebcf83d96ef6f1deab22d26f2fefd74879980057d2cd8d46217c9a3b8d4"
+    },
+    {
+      "path": "inputs/calibration/pos_040.txt",
+      "source_archive": "https://roboimagedata2.compute.dtu.dk/data/MVS/SampleSet.zip",
+      "source_member": "SampleSet/MVS Data/Calibration/cal18/pos_040.txt",
+      "bytes": 145,
+      "compressed_bytes": 92,
+      "crc32": "d9cdf754",
+      "sha256": "2296c1c806b01721f19fde0fa3057f59e4d1e1ece0cd739641e4528281e6d14b"
+    },
+    {
+      "path": "inputs/calibration/pos_041.txt",
+      "source_archive": "https://roboimagedata2.compute.dtu.dk/data/MVS/SampleSet.zip",
+      "source_member": "SampleSet/MVS Data/Calibration/cal18/pos_041.txt",
+      "bytes": 146,
+      "compressed_bytes": 95,
+      "crc32": "023e4acf",
+      "sha256": "2d012ab992a1c84a28d292b9b0077fbad0707ff7b64a206e845dfd14acbbe30f"
+    },
+    {
+      "path": "inputs/calibration/pos_042.txt",
+      "source_archive": "https://roboimagedata2.compute.dtu.dk/data/MVS/SampleSet.zip",
+      "source_member": "SampleSet/MVS Data/Calibration/cal18/pos_042.txt",
+      "bytes": 147,
+      "compressed_bytes": 96,
+      "crc32": "d36ed33a",
+      "sha256": "f6338e4136557be009565161eba2236c33dec5940be052d7410a10542680a66a"
+    },
+    {
+      "path": "inputs/calibration/pos_043.txt",
+      "source_archive": "https://roboimagedata2.compute.dtu.dk/data/MVS/SampleSet.zip",
+      "source_member": "SampleSet/MVS Data/Calibration/cal18/pos_043.txt",
+      "bytes": 147,
+      "compressed_bytes": 95,
+      "crc32": "c80ebfff",
+      "sha256": "259147e0fd812dacc824b693312309617f93ec43f75db2431d7bcd3f74a70c23"
+    },
+    {
+      "path": "inputs/calibration/pos_044.txt",
+      "source_archive": "https://roboimagedata2.compute.dtu.dk/data/MVS/SampleSet.zip",
+      "source_member": "SampleSet/MVS Data/Calibration/cal18/pos_044.txt",
+      "bytes": 146,
+      "compressed_bytes": 96,
+      "crc32": "7f4d1344",
+      "sha256": "5440f8c5b5081fb61e04b3dafb5ae9a345a3b61f08aa3156c02500a00e61cfeb"
+    },
+    {
+      "path": "inputs/calibration/pos_045.txt",
+      "source_archive": "https://roboimagedata2.compute.dtu.dk/data/MVS/SampleSet.zip",
+      "source_member": "SampleSet/MVS Data/Calibration/cal18/pos_045.txt",
+      "bytes": 146,
+      "compressed_bytes": 95,
+      "crc32": "d8513bf4",
+      "sha256": "4716b2adc88789e93e574a5e001edf933a55d3e774a7276604e906ceee061b27"
+    },
+    {
+      "path": "inputs/calibration/pos_046.txt",
+      "source_archive": "https://roboimagedata2.compute.dtu.dk/data/MVS/SampleSet.zip",
+      "source_member": "SampleSet/MVS Data/Calibration/cal18/pos_046.txt",
+      "bytes": 147,
+      "compressed_bytes": 97,
+      "crc32": "22269a35",
+      "sha256": "c8bf3ba303628fec3a3b3a36cb7830e7aa7e9897d19fde70eb857de225167fda"
+    },
+    {
+      "path": "inputs/calibration/pos_047.txt",
+      "source_archive": "https://roboimagedata2.compute.dtu.dk/data/MVS/SampleSet.zip",
+      "source_member": "SampleSet/MVS Data/Calibration/cal18/pos_047.txt",
+      "bytes": 147,
+      "compressed_bytes": 95,
+      "crc32": "1e7faf40",
+      "sha256": "a56286759d372597b23c91083de74d84ca349b56c191aa1a5fc64609028c15de"
+    },
+    {
+      "path": "inputs/calibration/pos_048.txt",
+      "source_archive": "https://roboimagedata2.compute.dtu.dk/data/MVS/SampleSet.zip",
+      "source_member": "SampleSet/MVS Data/Calibration/cal18/pos_048.txt",
+      "bytes": 146,
+      "compressed_bytes": 94,
+      "crc32": "e925d449",
+      "sha256": "d61d7d07f188c28e9dc512830878e94f91bac1b7564440e78485d69e6621d302"
+    },
+    {
+      "path": "inputs/calibration/pos_049.txt",
+      "source_archive": "https://roboimagedata2.compute.dtu.dk/data/MVS/SampleSet.zip",
+      "source_member": "SampleSet/MVS Data/Calibration/cal18/pos_049.txt",
+      "bytes": 146,
+      "compressed_bytes": 95,
+      "crc32": "99169220",
+      "sha256": "5c9a1c167a539895b57c2a6894e875e519544a8870635efefa270f7bc06d7c94"
+    },
+    {
+      "path": "inputs/photogrammetry/tola024_l3.ply",
+      "source_archive": "https://roboimagedata2.compute.dtu.dk/data/MVS/Points_MVS.zip",
+      "source_member": "Points/tola/tola024_l3.ply",
+      "bytes": 22277175,
+      "compressed_bytes": 19156902,
+      "crc32": "d3b8b826",
+      "sha256": "8f06a1add245c140facfa162afeee5f01274a29ba70e910a077c3134c4b4a8a0"
+    },
+    {
+      "path": "inputs/photos/rect_001_3_r5000.png",
+      "source_archive": "https://roboimagedata2.compute.dtu.dk/data/MVS/Rectified.zip",
+      "source_member": "Rectified/scan24/rect_001_3_r5000.png",
+      "bytes": 1909190,
+      "compressed_bytes": 1908136,
+      "crc32": "4301a64d",
+      "sha256": "3afcd0785cdc0f5ef1f032b271e28f7c6dd123b366d592a953267cc97bc3bb17"
+    },
+    {
+      "path": "inputs/photos/rect_002_3_r5000.png",
+      "source_archive": "https://roboimagedata2.compute.dtu.dk/data/MVS/Rectified.zip",
+      "source_member": "Rectified/scan24/rect_002_3_r5000.png",
+      "bytes": 1882701,
+      "compressed_bytes": 1882526,
+      "crc32": "ee747880",
+      "sha256": "2c0e2758c575b52352a8b029344a6eedd269a661253c4f40a7731cb50bdecb93"
+    },
+    {
+      "path": "inputs/photos/rect_003_3_r5000.png",
+      "source_archive": "https://roboimagedata2.compute.dtu.dk/data/MVS/Rectified.zip",
+      "source_member": "Rectified/scan24/rect_003_3_r5000.png",
+      "bytes": 2032852,
+      "compressed_bytes": 2032840,
+      "crc32": "1336ac03",
+      "sha256": "1c934677ec82be57f162bbda48f5d4074252ff6a819d3f1bba52397123fdfe82"
+    },
+    {
+      "path": "inputs/photos/rect_004_3_r5000.png",
+      "source_archive": "https://roboimagedata2.compute.dtu.dk/data/MVS/Rectified.zip",
+      "source_member": "Rectified/scan24/rect_004_3_r5000.png",
+      "bytes": 1783483,
+      "compressed_bytes": 1783483,
+      "crc32": "3c9c0f2f",
+      "sha256": "448ee02299210531f31b9dcbfcbf878f360a36d338e1c1ce47b7ae4cded3ae47"
+    },
+    {
+      "path": "inputs/photos/rect_005_3_r5000.png",
+      "source_archive": "https://roboimagedata2.compute.dtu.dk/data/MVS/Rectified.zip",
+      "source_member": "Rectified/scan24/rect_005_3_r5000.png",
+      "bytes": 1535028,
+      "compressed_bytes": 1535028,
+      "crc32": "825856b5",
+      "sha256": "317aa8d6a033a53f7f8447d7413c3558af0739b9f575467c3acea5816f4be488"
+    },
+    {
+      "path": "inputs/photos/rect_006_3_r5000.png",
+      "source_archive": "https://roboimagedata2.compute.dtu.dk/data/MVS/Rectified.zip",
+      "source_member": "Rectified/scan24/rect_006_3_r5000.png",
+      "bytes": 1555785,
+      "compressed_bytes": 1555785,
+      "crc32": "0a26a79a",
+      "sha256": "6bd0a24d93b92d1b0d812ed940997ec275db79f8e388a97eb8b450179136e0c2"
+    },
+    {
+      "path": "inputs/photos/rect_007_3_r5000.png",
+      "source_archive": "https://roboimagedata2.compute.dtu.dk/data/MVS/Rectified.zip",
+      "source_member": "Rectified/scan24/rect_007_3_r5000.png",
+      "bytes": 1882635,
+      "compressed_bytes": 1882604,
+      "crc32": "c9f66cd5",
+      "sha256": "003640774fdd3309fd0096044311a19380177a1df389a2107c6f6b6323fe5307"
+    },
+    {
+      "path": "inputs/photos/rect_008_3_r5000.png",
+      "source_archive": "https://roboimagedata2.compute.dtu.dk/data/MVS/Rectified.zip",
+      "source_member": "Rectified/scan24/rect_008_3_r5000.png",
+      "bytes": 2166838,
+      "compressed_bytes": 2166838,
+      "crc32": "534e40a4",
+      "sha256": "7a52511ec5553f6f71316a3d0e75dacfe369974d9c9025ff3fa0be8ae80621f1"
+    },
+    {
+      "path": "inputs/photos/rect_009_3_r5000.png",
+      "source_archive": "https://roboimagedata2.compute.dtu.dk/data/MVS/Rectified.zip",
+      "source_member": "Rectified/scan24/rect_009_3_r5000.png",
+      "bytes": 2356316,
+      "compressed_bytes": 2355482,
+      "crc32": "188e1b7d",
+      "sha256": "d0e40176362098e4d35e4754298bc59c9b86467d8a83ecd6a6cd29d6c5275b52"
+    },
+    {
+      "path": "inputs/photos/rect_010_3_r5000.png",
+      "source_archive": "https://roboimagedata2.compute.dtu.dk/data/MVS/Rectified.zip",
+      "source_member": "Rectified/scan24/rect_010_3_r5000.png",
+      "bytes": 2216255,
+      "compressed_bytes": 2216255,
+      "crc32": "b330ecb2",
+      "sha256": "2619abc51abd41ac0288ef1f0e7fb5939eb6ef36f1aa29322dfcaa96a7b69edb"
+    },
+    {
+      "path": "inputs/photos/rect_011_3_r5000.png",
+      "source_archive": "https://roboimagedata2.compute.dtu.dk/data/MVS/Rectified.zip",
+      "source_member": "Rectified/scan24/rect_011_3_r5000.png",
+      "bytes": 2055930,
+      "compressed_bytes": 2055930,
+      "crc32": "9ecca61b",
+      "sha256": "639b4c8fb19686c13c0b85b7a176ea8c3b39a9202b8657f1e8c8c341f97504f1"
+    },
+    {
+      "path": "inputs/photos/rect_012_3_r5000.png",
+      "source_archive": "https://roboimagedata2.compute.dtu.dk/data/MVS/Rectified.zip",
+      "source_member": "Rectified/scan24/rect_012_3_r5000.png",
+      "bytes": 2031478,
+      "compressed_bytes": 2031160,
+      "crc32": "65a7707e",
+      "sha256": "9c91b726adef9c2cf57a1ef7524d0fa05528a5174887a700b554ab032826cebb"
+    },
+    {
+      "path": "inputs/photos/rect_013_3_r5000.png",
+      "source_archive": "https://roboimagedata2.compute.dtu.dk/data/MVS/Rectified.zip",
+      "source_member": "Rectified/scan24/rect_013_3_r5000.png",
+      "bytes": 2142935,
+      "compressed_bytes": 2142931,
+      "crc32": "c6b0783c",
+      "sha256": "3e2362302d7936e560e4017173d41884c97e13060f6c7594502693c0c4cdf61a"
+    },
+    {
+      "path": "inputs/photos/rect_014_3_r5000.png",
+      "source_archive": "https://roboimagedata2.compute.dtu.dk/data/MVS/Rectified.zip",
+      "source_member": "Rectified/scan24/rect_014_3_r5000.png",
+      "bytes": 2339751,
+      "compressed_bytes": 2339751,
+      "crc32": "93bbdbea",
+      "sha256": "d5ebc0fab6592506c79d1e2fb18734533e4a7e989e8395a78d8b0eda103a2027"
+    },
+    {
+      "path": "inputs/photos/rect_015_3_r5000.png",
+      "source_archive": "https://roboimagedata2.compute.dtu.dk/data/MVS/Rectified.zip",
+      "source_member": "Rectified/scan24/rect_015_3_r5000.png",
+      "bytes": 2598380,
+      "compressed_bytes": 2598380,
+      "crc32": "49a3085d",
+      "sha256": "71974bc8a33ef52ffd013a652d2933db4e20abbb1fdf5f2823a0a3632a0603e7"
+    },
+    {
+      "path": "inputs/photos/rect_016_3_r5000.png",
+      "source_archive": "https://roboimagedata2.compute.dtu.dk/data/MVS/Rectified.zip",
+      "source_member": "Rectified/scan24/rect_016_3_r5000.png",
+      "bytes": 2667845,
+      "compressed_bytes": 2667414,
+      "crc32": "0ac94f81",
+      "sha256": "88bc7b48b198c0a6c7501bb6a5c5b09314f7e2bbd18b7485ea88636d75569b57"
+    },
+    {
+      "path": "inputs/photos/rect_017_3_r5000.png",
+      "source_archive": "https://roboimagedata2.compute.dtu.dk/data/MVS/Rectified.zip",
+      "source_member": "Rectified/scan24/rect_017_3_r5000.png",
+      "bytes": 2414241,
+      "compressed_bytes": 2414241,
+      "crc32": "fe0cfe3d",
+      "sha256": "476e9dc81b34658de78c26dfb269eecf5c71a54423aa453e77bc24ec3bc88d17"
+    },
+    {
+      "path": "inputs/photos/rect_018_3_r5000.png",
+      "source_archive": "https://roboimagedata2.compute.dtu.dk/data/MVS/Rectified.zip",
+      "source_member": "Rectified/scan24/rect_018_3_r5000.png",
+      "bytes": 2124798,
+      "compressed_bytes": 2124798,
+      "crc32": "623c1499",
+      "sha256": "5aafe26a46748a29ecfee2696c5252b7b1251e9237bbed55112506030adf49f7"
+    },
+    {
+      "path": "inputs/photos/rect_019_3_r5000.png",
+      "source_archive": "https://roboimagedata2.compute.dtu.dk/data/MVS/Rectified.zip",
+      "source_member": "Rectified/scan24/rect_019_3_r5000.png",
+      "bytes": 1905936,
+      "compressed_bytes": 1905936,
+      "crc32": "783f71e5",
+      "sha256": "0b705dd507285e0419d737592e7309e8409a2bab26d09b358894b25df8170442"
+    },
+    {
+      "path": "inputs/photos/rect_020_3_r5000.png",
+      "source_archive": "https://roboimagedata2.compute.dtu.dk/data/MVS/Rectified.zip",
+      "source_member": "Rectified/scan24/rect_020_3_r5000.png",
+      "bytes": 2083621,
+      "compressed_bytes": 2083621,
+      "crc32": "773e880b",
+      "sha256": "b5ac5013c67da85624e3563bd951acb681a372bb4876d652673e44b88b347ba3"
+    },
+    {
+      "path": "inputs/photos/rect_021_3_r5000.png",
+      "source_archive": "https://roboimagedata2.compute.dtu.dk/data/MVS/Rectified.zip",
+      "source_member": "Rectified/scan24/rect_021_3_r5000.png",
+      "bytes": 2184857,
+      "compressed_bytes": 2184857,
+      "crc32": "04cc5388",
+      "sha256": "17eaa297e35e0d59f8c0769677bc6dac0013af468a930e4a693605bbf3797ea3"
+    },
+    {
+      "path": "inputs/photos/rect_022_3_r5000.png",
+      "source_archive": "https://roboimagedata2.compute.dtu.dk/data/MVS/Rectified.zip",
+      "source_member": "Rectified/scan24/rect_022_3_r5000.png",
+      "bytes": 2405604,
+      "compressed_bytes": 2405604,
+      "crc32": "59e393f8",
+      "sha256": "f9f81fe1db14f3bdc9023320643e37eaa2a4311ae8970b47b468379926374e79"
+    },
+    {
+      "path": "inputs/photos/rect_023_3_r5000.png",
+      "source_archive": "https://roboimagedata2.compute.dtu.dk/data/MVS/Rectified.zip",
+      "source_member": "Rectified/scan24/rect_023_3_r5000.png",
+      "bytes": 2678630,
+      "compressed_bytes": 2678630,
+      "crc32": "a94df141",
+      "sha256": "1164f2428f75c9b2f7a7fdd1bc98cb5c6e453b107487a05cd7c9e2f6196f83ca"
+    },
+    {
+      "path": "inputs/photos/rect_024_3_r5000.png",
+      "source_archive": "https://roboimagedata2.compute.dtu.dk/data/MVS/Rectified.zip",
+      "source_member": "Rectified/scan24/rect_024_3_r5000.png",
+      "bytes": 2893918,
+      "compressed_bytes": 2893918,
+      "crc32": "7e071c99",
+      "sha256": "3080e43a9dfb4aa529ee5abdb1408659c4ee482045097d76875f44d32c0e5951"
+    },
+    {
+      "path": "inputs/photos/rect_025_3_r5000.png",
+      "source_archive": "https://roboimagedata2.compute.dtu.dk/data/MVS/Rectified.zip",
+      "source_member": "Rectified/scan24/rect_025_3_r5000.png",
+      "bytes": 2915916,
+      "compressed_bytes": 2915916,
+      "crc32": "80f93d79",
+      "sha256": "24843ac2015fda7da68279a9caa0549ae72612ca900d25e38be02be3a8b6bc0c"
+    },
+    {
+      "path": "inputs/photos/rect_026_3_r5000.png",
+      "source_archive": "https://roboimagedata2.compute.dtu.dk/data/MVS/Rectified.zip",
+      "source_member": "Rectified/scan24/rect_026_3_r5000.png",
+      "bytes": 2650846,
+      "compressed_bytes": 2650846,
+      "crc32": "18f1dce4",
+      "sha256": "a79a179d3a8967f7e5ab16f15c174530b68c62dd06b995dae0b2777012be8f1d"
+    },
+    {
+      "path": "inputs/photos/rect_027_3_r5000.png",
+      "source_archive": "https://roboimagedata2.compute.dtu.dk/data/MVS/Rectified.zip",
+      "source_member": "Rectified/scan24/rect_027_3_r5000.png",
+      "bytes": 2401171,
+      "compressed_bytes": 2401171,
+      "crc32": "e8fd2b00",
+      "sha256": "7802405cac5e63e41eb1cfbea541411e959cdb825b20f2d261069498177f506c"
+    },
+    {
+      "path": "inputs/photos/rect_028_3_r5000.png",
+      "source_archive": "https://roboimagedata2.compute.dtu.dk/data/MVS/Rectified.zip",
+      "source_member": "Rectified/scan24/rect_028_3_r5000.png",
+      "bytes": 2226978,
+      "compressed_bytes": 2226978,
+      "crc32": "2b325bc2",
+      "sha256": "3af6f7707e79bacbff9aaa6b439097d7970caaca8cae96ec754fe6d09e40d0d6"
+    },
+    {
+      "path": "inputs/photos/rect_029_3_r5000.png",
+      "source_archive": "https://roboimagedata2.compute.dtu.dk/data/MVS/Rectified.zip",
+      "source_member": "Rectified/scan24/rect_029_3_r5000.png",
+      "bytes": 2274514,
+      "compressed_bytes": 2274514,
+      "crc32": "a5aebe52",
+      "sha256": "e1a15de15dda31c8e33cb03cb4602ac67fb5e9d66df5d748791cb23abcd24fd0"
+    },
+    {
+      "path": "inputs/photos/rect_030_3_r5000.png",
+      "source_archive": "https://roboimagedata2.compute.dtu.dk/data/MVS/Rectified.zip",
+      "source_member": "Rectified/scan24/rect_030_3_r5000.png",
+      "bytes": 2403470,
+      "compressed_bytes": 2403470,
+      "crc32": "a4a66dcb",
+      "sha256": "77272a65c0cf0cfabaf4a0935fd3a1da67425ef86e28cb901e2a2b362dddd786"
+    },
+    {
+      "path": "inputs/photos/rect_031_3_r5000.png",
+      "source_archive": "https://roboimagedata2.compute.dtu.dk/data/MVS/Rectified.zip",
+      "source_member": "Rectified/scan24/rect_031_3_r5000.png",
+      "bytes": 2565241,
+      "compressed_bytes": 2565241,
+      "crc32": "053a728e",
+      "sha256": "4da80c10f92acbec8275e750ac9bb68f15b02cc5c29ecc380527ad8135954cfb"
+    },
+    {
+      "path": "inputs/photos/rect_032_3_r5000.png",
+      "source_archive": "https://roboimagedata2.compute.dtu.dk/data/MVS/Rectified.zip",
+      "source_member": "Rectified/scan24/rect_032_3_r5000.png",
+      "bytes": 2719123,
+      "compressed_bytes": 2719123,
+      "crc32": "67efd3a5",
+      "sha256": "8926a57fbc0d53b1849319e4e129017ad4e19d41527582d5be1677d6a17483c1"
+    },
+    {
+      "path": "inputs/photos/rect_033_3_r5000.png",
+      "source_archive": "https://roboimagedata2.compute.dtu.dk/data/MVS/Rectified.zip",
+      "source_member": "Rectified/scan24/rect_033_3_r5000.png",
+      "bytes": 2927895,
+      "compressed_bytes": 2927895,
+      "crc32": "2e0507c7",
+      "sha256": "194470bee12b4a61e1dab076ace5271edec051f8837503fc6db4a673ce9f1c2d"
+    },
+    {
+      "path": "inputs/photos/rect_034_3_r5000.png",
+      "source_archive": "https://roboimagedata2.compute.dtu.dk/data/MVS/Rectified.zip",
+      "source_member": "Rectified/scan24/rect_034_3_r5000.png",
+      "bytes": 2999542,
+      "compressed_bytes": 2999542,
+      "crc32": "8a67e003",
+      "sha256": "9f39e33e9186072f3efe05318e4b4e6ddd31e08df9b4948277586d15d1fa3c47"
+    },
+    {
+      "path": "inputs/photos/rect_035_3_r5000.png",
+      "source_archive": "https://roboimagedata2.compute.dtu.dk/data/MVS/Rectified.zip",
+      "source_member": "Rectified/scan24/rect_035_3_r5000.png",
+      "bytes": 2854349,
+      "compressed_bytes": 2854349,
+      "crc32": "f897ca13",
+      "sha256": "becbf8e275fc8d1476fe861462cad4c19485909cd0c9657d7121590b91a02a82"
+    },
+    {
+      "path": "inputs/photos/rect_036_3_r5000.png",
+      "source_archive": "https://roboimagedata2.compute.dtu.dk/data/MVS/Rectified.zip",
+      "source_member": "Rectified/scan24/rect_036_3_r5000.png",
+      "bytes": 2681291,
+      "compressed_bytes": 2681291,
+      "crc32": "68f0083a",
+      "sha256": "ced8b0f73cd439d680bbf04035902e1a9e33dee13f96943f8197b4c3a50d8182"
+    },
+    {
+      "path": "inputs/photos/rect_037_3_r5000.png",
+      "source_archive": "https://roboimagedata2.compute.dtu.dk/data/MVS/Rectified.zip",
+      "source_member": "Rectified/scan24/rect_037_3_r5000.png",
+      "bytes": 2497488,
+      "compressed_bytes": 2497488,
+      "crc32": "8a111010",
+      "sha256": "7d6ecb4e8b8441e21f0966afd8e9846e3972f3339a9c87ce5c47cb54d074d69d"
+    },
+    {
+      "path": "inputs/photos/rect_038_3_r5000.png",
+      "source_archive": "https://roboimagedata2.compute.dtu.dk/data/MVS/Rectified.zip",
+      "source_member": "Rectified/scan24/rect_038_3_r5000.png",
+      "bytes": 2372109,
+      "compressed_bytes": 2372109,
+      "crc32": "f46c9da9",
+      "sha256": "c84a67bef2fc0de4d45a1de76d2b87a06e3ff3c89d673659247b967d1492c2f9"
+    },
+    {
+      "path": "inputs/photos/rect_039_3_r5000.png",
+      "source_archive": "https://roboimagedata2.compute.dtu.dk/data/MVS/Rectified.zip",
+      "source_member": "Rectified/scan24/rect_039_3_r5000.png",
+      "bytes": 2488378,
+      "compressed_bytes": 2488378,
+      "crc32": "d0162dd9",
+      "sha256": "f8a2ffd68cb8dcd853f329352fff4e9191c820ccf91d001971cb1219d7fec73b"
+    },
+    {
+      "path": "inputs/photos/rect_040_3_r5000.png",
+      "source_archive": "https://roboimagedata2.compute.dtu.dk/data/MVS/Rectified.zip",
+      "source_member": "Rectified/scan24/rect_040_3_r5000.png",
+      "bytes": 2502019,
+      "compressed_bytes": 2502019,
+      "crc32": "aafe4f67",
+      "sha256": "76aa7a7695404ba95c6c82a5c7a7d08d990338e1cb41607d65c75b0071b14854"
+    },
+    {
+      "path": "inputs/photos/rect_041_3_r5000.png",
+      "source_archive": "https://roboimagedata2.compute.dtu.dk/data/MVS/Rectified.zip",
+      "source_member": "Rectified/scan24/rect_041_3_r5000.png",
+      "bytes": 2596820,
+      "compressed_bytes": 2596820,
+      "crc32": "d698fd99",
+      "sha256": "ec065878a56e460abb0d08bfd01c1ac6049523b14a5ff56a6fdfa5793deee935"
+    },
+    {
+      "path": "inputs/photos/rect_042_3_r5000.png",
+      "source_archive": "https://roboimagedata2.compute.dtu.dk/data/MVS/Rectified.zip",
+      "source_member": "Rectified/scan24/rect_042_3_r5000.png",
+      "bytes": 2732485,
+      "compressed_bytes": 2732485,
+      "crc32": "5cc455fb",
+      "sha256": "7ed777b6c8360799b429ee777ab76eb7b538c0030277105bd2aa5650f7dac208"
+    },
+    {
+      "path": "inputs/photos/rect_043_3_r5000.png",
+      "source_archive": "https://roboimagedata2.compute.dtu.dk/data/MVS/Rectified.zip",
+      "source_member": "Rectified/scan24/rect_043_3_r5000.png",
+      "bytes": 2823545,
+      "compressed_bytes": 2823545,
+      "crc32": "7e4f91c5",
+      "sha256": "ebfd4b8660a8dfe9782a09059aacd67b403c818ad4fa61e1cb05dd9e065f3a21"
+    },
+    {
+      "path": "inputs/photos/rect_044_3_r5000.png",
+      "source_archive": "https://roboimagedata2.compute.dtu.dk/data/MVS/Rectified.zip",
+      "source_member": "Rectified/scan24/rect_044_3_r5000.png",
+      "bytes": 2897423,
+      "compressed_bytes": 2897423,
+      "crc32": "c675a4e6",
+      "sha256": "6d73dca714c81ef36d9c5a1014520c4501cb916fd6750898689c53a33cec57f9"
+    },
+    {
+      "path": "inputs/photos/rect_045_3_r5000.png",
+      "source_archive": "https://roboimagedata2.compute.dtu.dk/data/MVS/Rectified.zip",
+      "source_member": "Rectified/scan24/rect_045_3_r5000.png",
+      "bytes": 2864912,
+      "compressed_bytes": 2864912,
+      "crc32": "eef6ea40",
+      "sha256": "021032caff4e5148a7a009771ae8daabfdf1c2f7086d7e79b014acd343eb2dbc"
+    },
+    {
+      "path": "inputs/photos/rect_046_3_r5000.png",
+      "source_archive": "https://roboimagedata2.compute.dtu.dk/data/MVS/Rectified.zip",
+      "source_member": "Rectified/scan24/rect_046_3_r5000.png",
+      "bytes": 2738745,
+      "compressed_bytes": 2738745,
+      "crc32": "fbbc5699",
+      "sha256": "cc2afb1c6bb19d4c74ae30da9774afa1466d017e863dc5908a0877830a35ce61"
+    },
+    {
+      "path": "inputs/photos/rect_047_3_r5000.png",
+      "source_archive": "https://roboimagedata2.compute.dtu.dk/data/MVS/Rectified.zip",
+      "source_member": "Rectified/scan24/rect_047_3_r5000.png",
+      "bytes": 2622118,
+      "compressed_bytes": 2622118,
+      "crc32": "b10cc6ff",
+      "sha256": "4ec826251786a42fe0471e8077b22953062a83a06a2b3c7026437f1ab6a2149c"
+    },
+    {
+      "path": "inputs/photos/rect_048_3_r5000.png",
+      "source_archive": "https://roboimagedata2.compute.dtu.dk/data/MVS/Rectified.zip",
+      "source_member": "Rectified/scan24/rect_048_3_r5000.png",
+      "bytes": 2505442,
+      "compressed_bytes": 2505442,
+      "crc32": "dd6a777d",
+      "sha256": "f726acfa34b88591b8126be5192d314538677ae3c8755def4f6b63d41158e957"
+    },
+    {
+      "path": "inputs/photos/rect_049_3_r5000.png",
+      "source_archive": "https://roboimagedata2.compute.dtu.dk/data/MVS/Rectified.zip",
+      "source_member": "Rectified/scan24/rect_049_3_r5000.png",
+      "bytes": 2376801,
+      "compressed_bytes": 2376801,
+      "crc32": "db34bc39",
+      "sha256": "8e0da3723295f7b9f27e9089c8c2602dc280231e417c1928138bf270a5e8a615"
+    }
+  ],
+  "roi_selection_record": {
+    "status": "candidate observation crop, not segmentation and not fitted geometry",
+    "target": "visible three planar faces of silver dormer roof cap in DTU scan24",
+    "source_image": "inputs/photos/rect_025_3_r5000.png",
+    "source_image_size": [
+      1600,
+      1200
+    ],
+    "polygon_xy": [
+      [
+        467,
+        210
+      ],
+      [
+        615,
+        112
+      ],
+      [
+        740,
+        132
+      ],
+      [
+        775,
+        298
+      ],
+      [
+        633,
+        399
+      ],
+      [
+        493,
+        376
+      ]
+    ],
+    "source_cloud": "inputs/photogrammetry/tola024_l3.ply",
+    "source_cloud_sha256": "8f06a1add245c140facfa162afeee5f01274a29ba70e910a077c3134c4b4a8a0",
+    "source_id_semantics": "zero-based native PLY vertex index",
+    "selection": "positive depth and raw calibrated P25 projection inside manually drawn polygon; NO depth filter, segmentation or GT",
+    "selected_points": 35329,
+    "source_ids_file": "inputs/target-dormer/projection-roi-source-ids.npy",
+    "expected_observed_surfaces": [
+      "top cap plane",
+      "front cladding plane",
+      "right cladding plane"
+    ],
+    "expected_links": [
+      "top to front edge",
+      "top to right edge",
+      "front to right edge"
+    ],
+    "excluded": [
+      "hidden rear and bottom",
+      "supporting brick facade",
+      "window recesses",
+      "roof beyond finite cap boundary"
+    ],
+    "uncertainty": "projection crop may include occluded/background roof points, gutters and boundary strips; solver/segmentation must handle them explicitly",
+    "manual_agent_work": "one six-vertex image polygon selected from unmodified source photograph before any model output"
+  }
+}

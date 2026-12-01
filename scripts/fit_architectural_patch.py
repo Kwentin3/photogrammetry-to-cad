@@ -15,7 +15,7 @@ import numpy as np
 import open3d as o3d
 from scipy.spatial import ConvexHull
 
-from visible_patch_camera import camera, project
+from visible_patch_camera import camera, project, projection_ray
 from fit_visible_patch import roi_mask
 
 
@@ -68,7 +68,9 @@ def fit_plane(points, threshold, iterations=2000, fixed_inliers=None):
 
 
 def undistorted_ray(pixel, cam):
-    """Invert the existing owner's radial polynomial by fixed-point iteration."""
+    """Ray at a quarter-resolution preview pixel; radialk3 or supplied P."""
+    if 'projection_matrix' in cam:
+        return projection_ray(np.asarray(pixel) * 4, cam)
     distorted = (np.array(pixel)*4-cam['size']/2-cam['principal'])/cam['focal']
     xy = distorted.copy()
     k = cam['distortion']

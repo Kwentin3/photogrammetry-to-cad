@@ -1,0 +1,37 @@
+{
+  "reviewer": "acceptance56",
+  "method": "Cold visual annotation of native photos and raw-only pixel-grid crops. Model, projected controls, old control coordinates and metrics were not opened before this file was frozen.",
+  "coordinate_system": "original 1600x1200 photo pixels, x right / y down",
+  "target": "silver dormer cap; top/front/right macro-panels; panel boundary above gutter, not gutter outer edge",
+  "uncertainty_definition": "visual radius in original pixels; approximate and not a calibrated confidence interval; corners on rounded relief have no unique pixel",
+  "train_025": "Used only for vertex identities supplied in task. Not reannotated as independent control.",
+  "controls": {
+    "023": {
+      "T0": {"xy": [951,90], "uncertainty_px": 4, "status": "visible", "note": "rear-left top transition into main roof"},
+      "T1": {"xy": [1032,128], "uncertainty_px": 4, "status": "visible", "note": "rear-right rounded upper corner"},
+      "T2": {"xy": [741,154], "uncertainty_px": 3, "status": "visible", "note": "front-left upper panel transition"},
+      "C": {"xy": [813,195], "uncertainty_px": 4, "status": "visible", "note": "three-panel rounded junction"},
+      "BL": {"xy": [724,302], "uncertainty_px": 5, "status": "visible_ambiguous", "note": "panel/roof/gutter convergence; gutter lip must be excluded"},
+      "BC": {"xy": [792,347], "uncertainty_px": 4, "status": "visible", "note": "panel lower junction immediately above projecting gutter"},
+      "BR": {"xy": null, "uncertainty_px": null, "status": "occluded", "note": "far lower right corner behind brick stepped gable; cannot independently locate"}
+    },
+    "033": {
+      "T0": {"xy": [590,239], "uncertainty_px": 4, "status": "visible", "note": "rear-left top transition into main roof"},
+      "T1": {"xy": [714,246], "uncertainty_px": 4, "status": "visible", "note": "rear-right upper corner"},
+      "T2": {"xy": [459,293], "uncertainty_px": 3, "status": "visible", "note": "front-left rounded upper corner"},
+      "C": {"xy": [578,302], "uncertainty_px": 4, "status": "visible", "note": "three-panel rounded junction"},
+      "BL": {"xy": [486,426], "uncertainty_px": 4, "status": "visible", "note": "bottom of silver front panel above gutter"},
+      "BC": {"xy": [611,438], "uncertainty_px": 4, "status": "visible", "note": "lower silver panel junction above gutter"},
+      "BR": {"xy": [743,378], "uncertainty_px": 4, "status": "visible", "note": "far lower corner at end of silver right panel"}
+    },
+    "046": {
+      "T0": {"xy": null, "uncertainty_px": null, "status": "ambiguous", "note": "near edge-on top merges with main roof/bright relief; rear-left endpoint cannot be isolated independently"},
+      "T1": {"xy": [619,365], "uncertainty_px": 6, "status": "visible_ambiguous", "note": "near edge-on upper right corner; top/background transition has broad bright band"},
+      "T2": {"xy": [386,384], "uncertainty_px": 3, "status": "visible", "note": "front-left upper corner"},
+      "C": {"xy": [516,382], "uncertainty_px": 4, "status": "visible_ambiguous", "note": "top/front/right junction is rounded and top nearly edge-on"},
+      "BL": {"xy": [430,499], "uncertainty_px": 4, "status": "visible", "note": "bottom of front silver panel above gutter"},
+      "BC": {"xy": [562,502], "uncertainty_px": 4, "status": "visible", "note": "silver panel junction above gutter"},
+      "BR": {"xy": [664,480], "uncertainty_px": 5, "status": "visible_ambiguous", "note": "rear end of right panel, main roof overlaps nearby"}
+    }
+  }
+}
